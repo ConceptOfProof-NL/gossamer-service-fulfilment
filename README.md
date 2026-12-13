@@ -1,0 +1,48 @@
+# Gossamer — Agentic Service Fulfilment
+
+**Beyond discovery. Beyond checkout.**
+
+Gossamer is an independent, experimental reference architecture from Concept of Proof for turning human or machine intent into a specified, technically validated, commercially approved and verifiably fulfilled service. It builds on existing agent and commerce standards. It does not claim to be a standard, a certified implementation or a live manufacturing system.
+
+The central distinction is between a request, a validated specification, an approval bound to that specification, and evidence that the approved service was delivered. A language model may help interpret and explain a request. Business facts, technical feasibility, prices, payment state and authority remain with their designated sources and qualified people.
+
+## Reference flow
+
+Discovery → structured intent → intake → qualification → technical validation → clarification → specification → quotation → specialist review where required → version-bound customer approval → payment verification where applicable → production release → fulfilment → quality verification → delivery evidence.
+
+Each consequential transition has an immutable record identifier, version, provenance, authority check and audit event. A material change invalidates affected approvals. Missing or contradictory information produces clarification or escalation.
+
+## Repository map
+
+- [`specification/`](specification/) — lifecycle, MAT authority model and standards overlap.
+- [`schemas/`](schemas/) — illustrative JSON Schemas. They are research contracts, not production APIs.
+- [`examples/cnc-manufacturing/`](examples/cnc-manufacturing/) — fictional, simulated email-first CNC request.
+- [`examples/games/`](examples/games/) — mapping to the existing Concept of Proof Games product, with verified status labels.
+- [`examples/installation/`](examples/installation/) — illustrative physical installation flow.
+- [`integrations/`](integrations/) — adapter boundaries and prerequisites.
+- [`tests/`](tests/) — reproducible example assertions and safety gates.
+
+## Current evidence
+
+The existing Concept of Proof board game has a working browser demo and a locally tested, feature-gated service flow for intake, questionnaire, private preview, version-bound review, payment webhook handling and archive export. It has not yet completed a real customer journey with verified email, payment and publication. CNC and installation examples are simulated. See [implementation status](specification/IMPLEMENTATION_STATUS.md).
+
+## Research posture
+
+Technical validation, ecosystem engagement and commercial validation are tracked separately. No claimed lead, paid order, manufacturing outcome, standards endorsement or agent discovery result is inferred from this repository.
+
+## Participation
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). For questions about the [Gossamer initiative](https://conceptofproof.nl/gossamer-initiative/), contact [gossamer@conceptofproof.nl](mailto:gossamer@conceptofproof.nl).
+
+## Licensing
+
+The licence depends on the material you reuse.
+
+| Material in this reference repository | Licence |
+| --- | --- |
+| Reference code and tests (`*.mjs`), JSON Schemas (`schemas/*.schema.json`) and machine-readable examples (`examples/**/*.json`) | [Apache License 2.0](LICENSE) (`Apache-2.0`) |
+| Original Markdown documentation (`*.md`), including the narrative specification, diagrams and example descriptions | [Creative Commons Attribution 4.0 International](LICENSE-DOCS) (`CC-BY-4.0`) |
+
+For documentation, credit [Gossamer — Agentic Service Fulfilment, Concept of Proof](https://conceptofproof.nl/gossamer-initiative/), link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), retain applicable notices and indicate any changes.
+
+These licences cover only the reference material distributed here. The private Gossamer and Games applications, customer files and third-party standards are outside this grant. The licence texts retain their own terms.

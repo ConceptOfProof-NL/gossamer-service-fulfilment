@@ -1,0 +1,17 @@
+{
+  "example": "fictional-simulated-cnc-v1",
+  "projectId": "fictional-cnc-001",
+  "channel": "email",
+  "originalAttachments": [
+    { "ref": "quarantine://fictional/part-v1.step", "sha256": "illustrative-only", "version": 1 },
+    { "ref": "quarantine://fictional/drawing-v1.pdf", "sha256": "illustrative-only", "version": 1 }
+  ],
+  "detectedGaps": ["units", "material grade", "tolerance for bore", "surface finish"],
+  "clarification": "Please confirm units, material grade, bore tolerance, and required finish. We cannot accept the part for production until a specialist verifies these details.",
+  "response": "Fictional response: millimetres and 6061-T6 aluminium; bore tolerance remains unspecified.",
+  "validationOutcome": "needs_clarification",
+  "specificationVersion": 2,
+  "customerApproval": null,
+  "productionRelease": null,
+  "reason": "Tolerance remains unknown; approval and production gates fail closed."
+}

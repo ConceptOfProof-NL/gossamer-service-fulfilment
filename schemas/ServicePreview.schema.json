@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ServicePreview",
+  "description": "Illustrative research schema; not a production authority or public standard.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "recordId",
+    "projectId",
+    "version",
+    "createdAt",
+    "specificationRecordId",
+    "previewRef",
+    "watermark"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "recordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedesRecordId": {
+      "type": "string"
+    },
+    "provenanceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "specificationRecordId": {
+      "type": "string"
+    },
+    "previewRef": {
+      "type": "string"
+    },
+    "watermark": {
+      "type": "boolean"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ServiceDelivery",
+  "description": "Illustrative research schema; not a production authority or public standard.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "recordId",
+    "projectId",
+    "version",
+    "createdAt",
+    "releaseRecordId",
+    "status",
+    "evidenceRefs"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "recordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedesRecordId": {
+      "type": "string"
+    },
+    "provenanceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "releaseRecordId": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "in_progress",
+        "quality_review",
+        "delivered",
+        "failed"
+      ]
+    },
+    "qualityVerificationRef": {
+      "type": "string"
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "deliveredAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
