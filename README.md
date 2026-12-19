@@ -12,6 +12,14 @@ Discovery → structured intent → intake → qualification → technical valid
 
 Each consequential transition has an immutable record identifier, version, provenance, authority check and audit event. A material change invalidates affected approvals. Missing or contradictory information produces clarification or escalation.
 
+## Try the simulations
+
+- [Paid order, revised drawing](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#paid-revision) — Can production start when the buyer signed v3 and payment cleared for v4? [Inspect the records and run the four checks](examples/cnc-manufacturing/README.md#paid-order-revised-drawing).
+- [Full CNC order](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#cnc) — clarify a drawing, review a change and follow a simulated order through delivery.
+- [Personalised Games](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#games) — play a preview and see what happens when payment refers to an earlier version.
+
+The walkthroughs replay fictional events. They cannot charge a customer or start production.
+
 ## Repository map
 
 - [`specification/`](specification/) — lifecycle, MAT authority model and standards overlap.

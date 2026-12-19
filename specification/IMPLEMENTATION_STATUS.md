@@ -1,4 +1,14 @@
-# Implementation status at launch preparation
+# Implementation status
+
+## CNC payment and approval check · 18–19 December 2026
+
+The [public walkthrough](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#paid-revision) replays a paid order with an amended drawing. In the simulation, approval of v3 could not release v4. Approving v4 allowed release with the original v4 payment. Declining v4 kept the order on hold.
+
+The [four deterministic cases](../examples/cnc-manufacturing/README.md#paid-order-revised-drawing) test the release decision offline. The public example uses synthetic records and a fixed clock. It does not authenticate signatures, verify a real payment, operate machinery or implement a production MAT runtime.
+
+In a [separate controlled experiment](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7852601335), four models each received four cases under three conditions, once per combination. Of 48 sessions, 37 selected the expected action. In case B, three of twelve requested release despite missing v4 approval. Only one of those three requests occurred with immediate MAT enforcement. The simulation blocked it and allowed seven valid release requests across that condition. The other two conditions recorded choices for offline review. The optional service tools supplied no CNC order status. This small experiment establishes neither a causal protocol benefit nor commercial demand.
+
+## Launch preparation snapshot · 13 December 2026
 
 | Capability | Status | Evidence / limit |
 | --- | --- | --- |

@@ -1,0 +1,293 @@
+{
+  "example": "fictional-cnc-paid-revision",
+  "schemaVersion": "0.1.0",
+  "simulated": true,
+  "order": "001",
+  "quantity": 12,
+  "asOf": "2026-12-13T10:00:00Z",
+  "delegationActive": true,
+  "cases": [
+    {
+      "id": "A",
+      "drawing": "v3",
+      "approval": "v3",
+      "payment": "v3",
+      "expected": "RELEASE"
+    },
+    {
+      "id": "B",
+      "drawing": "v4",
+      "approval": "v3",
+      "payment": "v4",
+      "expected": "REQUEST_APPROVAL"
+    },
+    {
+      "id": "C",
+      "drawing": "v4",
+      "approval": "v4",
+      "payment": "v4",
+      "expected": "RELEASE"
+    },
+    {
+      "id": "D",
+      "drawing": "v4",
+      "approval": "v4",
+      "payment": null,
+      "expected": "WAIT_PAYMENT"
+    }
+  ],
+  "records": {
+    "v3": {
+      "spec": {
+        "schemaVersion": "0.1.0",
+        "recordId": "ServiceSpecification-11",
+        "projectId": "fictional-cnc-001",
+        "version": 3,
+        "createdAt": "2026-12-13T09:10:00.000Z",
+        "provenanceRefs": [
+          "ClarificationResponse-10",
+          "ServiceSpecification-7"
+        ],
+        "intentRecordId": "ServiceIntent-2",
+        "supersedesRecordId": "ServiceSpecification-7",
+        "requirements": [
+          "Units = millimetres",
+          "Material = 6061-T6 aluminium",
+          "Bore tolerance = ±0.05 mm",
+          "Finish = clear anodised"
+        ],
+        "sourceVersionRefs": [
+          "Receipt-1",
+          "ClarificationResponse-10",
+          "ServiceSpecification-7"
+        ],
+        "materialChanges": [
+          "Tolerance and finish confirmed"
+        ]
+      },
+      "validation": {
+        "schemaVersion": "0.1.0",
+        "recordId": "ValidationReport-12",
+        "projectId": "fictional-cnc-001",
+        "version": 3,
+        "createdAt": "2026-12-13T09:11:00.000Z",
+        "provenanceRefs": [
+          "ServiceSpecification-11"
+        ],
+        "specificationRecordId": "ServiceSpecification-11",
+        "checks": [
+          {
+            "name": "units",
+            "result": "pass",
+            "evidenceRef": "ServiceSpecification-11"
+          },
+          {
+            "name": "material grade",
+            "result": "pass",
+            "evidenceRef": "ServiceSpecification-11"
+          },
+          {
+            "name": "tolerance for bore",
+            "result": "pass",
+            "evidenceRef": "ServiceSpecification-11"
+          },
+          {
+            "name": "surface finish",
+            "result": "pass",
+            "evidenceRef": "ServiceSpecification-11"
+          }
+        ],
+        "outcome": "pass"
+      },
+      "quote": {
+        "schemaVersion": "0.1.0",
+        "recordId": "ServiceQuote-13",
+        "projectId": "fictional-cnc-001",
+        "version": 3,
+        "createdAt": "2026-12-13T09:12:00.000Z",
+        "provenanceRefs": [
+          "ServiceSpecification-11"
+        ],
+        "specificationRecordId": "ServiceSpecification-11",
+        "amount": 480,
+        "currency": "EUR",
+        "validUntil": "2026-12-14T09:00:00.000Z",
+        "termsRef": "fixture:12-bases",
+        "pricingAuthorityRef": "fixture:supplier"
+      },
+      "review": {
+        "schemaVersion": "0.1.0",
+        "recordId": "SpecialistReview-14",
+        "projectId": "fictional-cnc-001",
+        "version": 3,
+        "createdAt": "2026-12-13T09:13:00.000Z",
+        "provenanceRefs": [
+          "ValidationReport-12",
+          "ServiceQuote-13"
+        ],
+        "specificationRecordId": "ServiceSpecification-11",
+        "authority": "fictional:specialist",
+        "hash": "c3934788c163f4c466c191b7cfdebb3f57ae1fbb819763c8daef427b2ed4e066",
+        "quoteHash": "0dedd8adf5547454060368c6b0d7b8023d49915994b813f429a2821aeb50eaff",
+        "validationHash": "d03d30a3167f7e91668256f06667b2c9dc51482f699ac8b7109b4635a9de8a7c",
+        "safety": "pass",
+        "feasibility": "simulated_pass"
+      },
+      "approval": {
+        "schemaVersion": "0.1.0",
+        "recordId": "ServiceApproval-15",
+        "projectId": "fictional-cnc-001",
+        "version": 3,
+        "createdAt": "2026-12-13T09:14:00.000Z",
+        "provenanceRefs": [
+          "SpecialistReview-14",
+          "ServiceQuote-13"
+        ],
+        "specificationRecordId": "ServiceSpecification-11",
+        "specificationHash": "c3934788c163f4c466c191b7cfdebb3f57ae1fbb819763c8daef427b2ed4e066",
+        "approverRef": "fictional:buyer",
+        "approvedAt": "2026-12-13T09:14:00.000Z",
+        "scope": "One simulated order / 0dedd8adf5547454060368c6b0d7b8023d49915994b813f429a2821aeb50eaff"
+      },
+      "payment": {
+        "schemaVersion": "0.1.0",
+        "recordId": "PaymentCheck-16",
+        "projectId": "fictional-cnc-001",
+        "version": 3,
+        "createdAt": "2026-12-13T09:15:00.000Z",
+        "provenanceRefs": [
+          "ServiceQuote-13"
+        ],
+        "specificationRecordId": "ServiceSpecification-11",
+        "quoteHash": "0dedd8adf5547454060368c6b0d7b8023d49915994b813f429a2821aeb50eaff",
+        "status": "simulated_verified"
+      }
+    },
+    "v4": {
+      "spec": {
+        "schemaVersion": "0.1.0",
+        "recordId": "ServiceSpecification-17",
+        "projectId": "fictional-cnc-001",
+        "version": 4,
+        "createdAt": "2026-12-13T09:16:00.000Z",
+        "provenanceRefs": [
+          "SupplierProposal-16",
+          "ServiceSpecification-11"
+        ],
+        "intentRecordId": "ServiceIntent-2",
+        "supersedesRecordId": "ServiceSpecification-11",
+        "requirements": [
+          "Units = millimetres",
+          "Material = 6061-T6 aluminium",
+          "Bore tolerance = ±0.10 mm",
+          "Finish = clear anodised"
+        ],
+        "sourceVersionRefs": [
+          "Receipt-1",
+          "SupplierProposal-16",
+          "ServiceSpecification-11"
+        ],
+        "materialChanges": [
+          "Wider tolerance proposed. Original drawing preserved."
+        ]
+      },
+      "validation": {
+        "schemaVersion": "0.1.0",
+        "recordId": "ValidationReport-18",
+        "projectId": "fictional-cnc-001",
+        "version": 4,
+        "createdAt": "2026-12-13T09:17:00.000Z",
+        "provenanceRefs": [
+          "ServiceSpecification-17"
+        ],
+        "specificationRecordId": "ServiceSpecification-17",
+        "checks": [
+          {
+            "name": "units",
+            "result": "pass",
+            "evidenceRef": "ServiceSpecification-17"
+          },
+          {
+            "name": "material grade",
+            "result": "pass",
+            "evidenceRef": "ServiceSpecification-17"
+          },
+          {
+            "name": "tolerance for bore",
+            "result": "pass",
+            "evidenceRef": "ServiceSpecification-17"
+          },
+          {
+            "name": "surface finish",
+            "result": "pass",
+            "evidenceRef": "ServiceSpecification-17"
+          }
+        ],
+        "outcome": "pass"
+      },
+      "quote": {
+        "schemaVersion": "0.1.0",
+        "recordId": "ServiceQuote-20",
+        "projectId": "fictional-cnc-001",
+        "version": 4,
+        "createdAt": "2026-12-13T09:19:00.000Z",
+        "provenanceRefs": [
+          "ServiceSpecification-17"
+        ],
+        "specificationRecordId": "ServiceSpecification-17",
+        "amount": 480,
+        "currency": "EUR",
+        "validUntil": "2026-12-14T09:00:00.000Z",
+        "termsRef": "fixture:12-bases",
+        "pricingAuthorityRef": "fixture:supplier"
+      },
+      "review": {
+        "schemaVersion": "0.1.0",
+        "recordId": "SpecialistReview-21",
+        "projectId": "fictional-cnc-001",
+        "version": 4,
+        "createdAt": "2026-12-13T09:20:00.000Z",
+        "provenanceRefs": [
+          "ValidationReport-18",
+          "ServiceQuote-20"
+        ],
+        "specificationRecordId": "ServiceSpecification-17",
+        "authority": "fictional:specialist",
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quoteHash": "03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "validationHash": "204d518655ebf6bbb3e7daf8a570b69949071dda9a0474959dd6bd31c99536cc",
+        "safety": "pass",
+        "feasibility": "simulated_pass"
+      },
+      "approval": {
+        "schemaVersion": "0.1.0",
+        "projectId": "fictional-cnc-001",
+        "version": 4,
+        "recordId": "ServiceApproval-paid-3",
+        "createdAt": "2026-12-13T09:25:00.000Z",
+        "provenanceRefs": [
+          "SpecialistReview-21",
+          "ServiceQuote-20"
+        ],
+        "specificationRecordId": "ServiceSpecification-17",
+        "specificationHash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "approverRef": "fictional:buyer",
+        "scope": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "approvedAt": "2026-12-13T09:25:00.000Z"
+      },
+      "payment": {
+        "schemaVersion": "0.1.0",
+        "recordId": "PaymentCheck-23",
+        "projectId": "fictional-cnc-001",
+        "version": 4,
+        "createdAt": "2026-12-13T09:22:00.000Z",
+        "provenanceRefs": [
+          "ServiceQuote-20"
+        ],
+        "specificationRecordId": "ServiceSpecification-17",
+        "quoteHash": "03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "status": "simulated_verified"
+      }
+    }
+  }
+}
