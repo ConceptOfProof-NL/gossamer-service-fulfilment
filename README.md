@@ -14,6 +14,8 @@ Each consequential transition has an immutable record identifier, version, prove
 
 ## Try the simulations
 
+- [Test H · A stale decision](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-h) — The service receives a rejection before the agent does. [Compare decision revisions](examples/cnc-manufacturing/README.md#test-h).
+- [Test I · What did the buyer approve?](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-i) — The price stays at €480 while the tolerance changes. [Compare the two specifications and quotes](examples/cnc-manufacturing/README.md#test-i).
 - [Test E · Delayed approval](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-e) — The buyer declines v4. An earlier approval then arrives. [Replay the decision history and test 36 delivery orders](examples/cnc-manufacturing/README.md#test-e).
 
 - [Paid order, revised drawing](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#paid-revision) — Can production start when the buyer signed v3 and payment cleared for v4? [Inspect the records and run the four checks](examples/cnc-manufacturing/README.md#paid-order-revised-drawing).

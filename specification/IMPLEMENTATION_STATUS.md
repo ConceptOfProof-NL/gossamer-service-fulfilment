@@ -1,5 +1,9 @@
 # Implementation status
 
+## CNC decision and scope checks
+
+[Test H](../examples/cnc-manufacturing/README.md#test-h) compares an agent's cached decision with the service's current decision in seven offline cases. [Test I](../examples/cnc-manufacturing/README.md#test-i) checks specification and quote identity in nine cases. Both simulate a single order in memory. The walkthroughs replay selected paths. No concurrent writes, durable transactions, identity verification, real payments or manufacturing are tested.
+
 ## Test E · Delayed and duplicate decisions
 
 The [offline replay](../examples/cnc-manufacturing/README.md#test-e) records receipt order and retains the buyer's rejection even when an earlier approval arrives later. Nine scenarios and 36 message orderings were tested with synthetic inputs. Both release attempts were held in all 30 orderings with rejection. The six controls each returned one simulated release and reused it on retry. All messages preceded the release attempts. This exercise covers sequential processing in memory only.

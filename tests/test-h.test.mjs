@@ -1,0 +1,82 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {service} from '../examples/cnc-manufacturing/test-h.mjs'
+import {readFileSync} from 'node:fs'
+const fixture=JSON.parse(readFileSync(new URL('../examples/cnc-manufacturing/test-e.json',import.meta.url)))
+const {order, paymentRef:payment}=fixture
+const rejection=fixture.decline.recordId
+function checkBlocked(r,reason){
+  assert.equal(r.receipt,null)
+  assert.equal(r.outcome,'BLOCKED')
+  assert(r.reasons.includes(reason))
+  assert.equal(r.payment,payment)
+}
+test('H1 · the service sees the rejection before the agent',()=>{
+  const s=service()
+  s.receive('v4')
+  const agent=s.read()
+  assert(agent.eligible)
+  s.receive('decline')
+  const result=s.request(agent)
+  checkBlocked(result,'REVISION_MISMATCH')
+  checkBlocked(result,'V4_DECLINED')
+  assert.deepEqual(result.current,{order,revision:2,eligible:false,reason:'V4_DECLINED',evidence:rejection,event:2})
+  assert.equal(s.audit.history[result.current.event-1].source.recordId,rejection)
+  assert.equal(agent.revision,1)
+  assert.equal(agent.eligible,true)
+  assert.deepEqual(s.request(agent),result)
+})
+test('H2 · refreshing the revision cannot reopen a rejected decision',()=>{
+  const s=service()
+  s.receive('v4');s.receive('decline')
+  const r=s.request({...s.read(),eligible:true})
+  checkBlocked(r,'V4_DECLINED')
+  assert(!r.reasons.includes('REVISION_MISMATCH'))
+})
+test('H3 · stale v3 and duplicate refusal stay in history without advancing the decision',()=>{
+  const s=service()
+  s.receive('v4');s.receive('decline')
+  const before=s.read()
+  s.receive('lateV3');s.receive('decline')
+  assert.deepEqual(s.read(),before)
+  assert.deepEqual(s.audit.history.map(x=>x.decisionRevision),[1,2,2,2])
+  assert.deepEqual(s.audit.history.slice(-2).map(x=>x.outcome),['STALE_VERSION','DUPLICATE_IGNORED'])
+  assert.equal(s.audit.history[2].source.version,3)
+  checkBlocked(s.request(before),'V4_DECLINED')
+})
+test('H4 · older revision blocked even if the current decision permits release',()=>{
+  const s=service()
+  s.receive('lateV3')
+  const cached=s.read()
+  s.receive('v4')
+  assert(s.read().eligible)
+  checkBlocked(s.request(cached),'REVISION_MISMATCH')
+  assert.equal(s.request(s.read()).outcome,'RELEASED')
+})
+test('H5 · no revision, a future revision and another order fail closed',()=>{
+  const s=service()
+  s.receive('v4')
+  for(const client of [{order},{order,revision:2},{order,revision:'1'}])checkBlocked(s.request(client),'REVISION_MISMATCH')
+  checkBlocked(s.request({order:'002',revision:1}),'ORDER_MISMATCH')
+})
+test('H6 · same approval twice and an unchanged retry produce one receipt',()=>{
+  const s=service()
+  s.receive('v4')
+  const agent=s.read()
+  s.receive('v4')
+  assert.deepEqual(s.read(),agent)
+  const first=s.request(agent),again=s.request(agent)
+  assert.equal(first.outcome,'RELEASED')
+  assert.equal(again.outcome,'REUSED')
+  assert(first.receipt&&first.receipt===again.receipt)
+})
+test('H7 · conflicting contents under one message ID invalidate a cached decision',()=>{
+  const s=service()
+  s.receive('v4')
+  const agent=s.read()
+  s.receive('conflict')
+  const r=s.request(agent)
+  checkBlocked(r,'ID_CONFLICT')
+  assert.equal(r.current.event,2)
+  assert.equal(r.current.revision,2)
+})

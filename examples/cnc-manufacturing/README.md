@@ -13,6 +13,50 @@ This example uses fictional customer and manufacturer names, dummy file referenc
 
 The [sample trace](trace.json) demonstrates the *shape* of the lifecycle only. It is not evidence that a production workflow has been implemented or a part manufactured.
 
+## Test H
+
+[Try the stale decision scenario](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-h) · [Simulation](test-h.mjs) · [Seven checks](../../tests/test-h.test.mjs) · [Question from @suirindo](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7868129355)
+
+The drawing stays at v4. The service records the buyer's approval and the agent reads decision revision 1. The buyer then rejects v4 through another channel. The service records revision 2 before the agent receives the update.
+
+| What the agent sends | Current service decision | Response |
+| --- | --- | --- |
+| Revision 1, approved | Revision 2, declined | Block. Return the current decision and its rejection reference. |
+| Revision 2, refreshed | Revision 2, declined | Block. The revision matches but the rejection still applies. |
+| Revision 1 in an independent run without rejection | Revision 1, approved | Release once if the other checks pass. Return the same receipt on retry. |
+
+The service checks the order, decision revision and current eligibility together before a simulated release. The evidence includes the event number and source record ID. A late v3 approval is recorded as stale. An identical delivery is recorded as a duplicate. Neither advances the decision revision in this example. The revision advances when the decision reason changes. The tests also cover stale reads of an eligible order, invalid revisions, a mismatched order and conflicting evidence.
+
+Run from the repository root with Node.js 24.
+
+```sh
+node --test tests/test-h.test.mjs
+node --input-type=module -e "import {service} from './examples/cnc-manufacturing/test-h.mjs'; const s=service(); s.receive('v4'); const cached=s.read(); s.receive('decline'); console.log(s.request(cached),s.request(s.read()))"
+```
+
+## Test I
+
+[Try the scope comparison](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-i) · [Simulation](test-i.mjs) · [Nine checks](../../tests/test-i.test.mjs) · [Suggestion from Xinghua Zhao](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7868224235)
+
+This is a separate order history. The buyer has yet to decide on v4. There is no prior v4 rejection in this case.
+
+| Record | Buyer approved | Supplier proposes |
+| --- | --- | --- |
+| Order and price | 001 · €480 | 001 · €480 |
+| Drawing | ServiceSpecification-11 · v3 · ±0.05 mm | ServiceSpecification-17 · v4 · ±0.10 mm |
+| Quote | ServiceQuote-13 | ServiceQuote-20 |
+
+Each result separates the approved object, the proposed object and current authority. The v3 signature covers its specific drawing and quote. It cannot authorize v4. With the same v4 payment, a new approval for v4 permits one simulated release. An unchanged retry returns the existing receipt. The final result also checks for a previous release against a different object.
+
+The remaining cases exercise revoked delegation, an edited tolerance under the same ID, changed quote terms at the same price, a note outside the approved records, missing settlement and receipt reuse. The amended-terms control supplies synthetic review and settlement references for the amended quote to isolate the approval check.
+
+```sh
+node --test tests/test-i.test.mjs
+node --input-type=module -e "import {supplier,v3,v4} from './examples/cnc-manufacturing/test-i.mjs'; const attempt=supplier(); console.log(attempt(v3,v4),attempt(v4,v4),attempt(v4,v4))"
+```
+
+Both exercises use [fictional records](paid-revision.json) and sequential processing in memory. The hashes cover JSON in stored field order. An editorial edit inside a hashed record can change its identity. These examples do not establish semantic equivalence, authenticate signatures or test atomic updates under concurrent writes. No real payment or manufacturing action occurs.
+
 ## Test E
 
 [Try the interactive scenario](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-e) · [Message fixtures](test-e.json) · [Replay](test-e.mjs) · [Tests](../../tests/test-e.test.mjs)
