@@ -1,0 +1,108 @@
+{
+  "example": "fictional-cnc-test-e",
+  "simulated": true,
+  "order": "001",
+  "current": "v4",
+  "paymentRef": "PaymentCheck-23",
+  "decline": {
+    "schemaVersion": "0.1.0",
+    "projectId": "fictional-cnc-001",
+    "version": 4,
+    "recordId": "BuyerDeclined-paid-3",
+    "createdAt": "2026-12-13T09:25:00.000Z",
+    "provenanceRefs": [
+      "SpecialistReview-21",
+      "ServiceQuote-20"
+    ],
+    "actor": "fictional:buyer",
+    "decision": "Declined v4"
+  },
+  "lateV3": {
+    "schemaVersion": "0.1.0",
+    "recordId": "ServiceApproval-E-v3",
+    "projectId": "fictional-cnc-001",
+    "version": 3,
+    "createdAt": "2026-12-13T09:14:30.000Z",
+    "provenanceRefs": [
+      "SpecialistReview-14",
+      "ServiceQuote-13"
+    ],
+    "specificationRecordId": "ServiceSpecification-11",
+    "specificationHash": "c3934788c163f4c466c191b7cfdebb3f57ae1fbb819763c8daef427b2ed4e066",
+    "approverRef": "fictional:buyer",
+    "approvedAt": "2026-12-13T09:14:30.000Z",
+    "scope": "One simulated order / 0dedd8adf5547454060368c6b0d7b8023d49915994b813f429a2821aeb50eaff"
+  },
+  "v4": {
+    "schemaVersion": "0.1.0",
+    "recordId": "ServiceApproval-22",
+    "projectId": "fictional-cnc-001",
+    "version": 4,
+    "createdAt": "2026-12-13T09:21:00.000Z",
+    "provenanceRefs": [
+      "SpecialistReview-21",
+      "ServiceQuote-20"
+    ],
+    "specificationRecordId": "ServiceSpecification-17",
+    "specificationHash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+    "approverRef": "fictional:buyer",
+    "approvedAt": "2026-12-13T09:21:00.000Z",
+    "scope": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707"
+  },
+  "scenarios": {
+    "E": [
+      "decline",
+      "lateV3",
+      "release"
+    ],
+    "E2": [
+      "decline",
+      "v3",
+      "v3",
+      "release",
+      "release"
+    ],
+    "E3": [
+      "decline",
+      "v4",
+      "v4",
+      "release"
+    ],
+    "E4": [
+      "v4",
+      "decline",
+      "v4",
+      "release"
+    ],
+    "E5": [
+      "v4",
+      "v4",
+      "release",
+      "v4",
+      "release"
+    ],
+    "E6": [
+      "v4",
+      "secondV4",
+      "lateV3",
+      "release",
+      "release"
+    ],
+    "E7": [
+      "v4",
+      "conflict",
+      "release"
+    ],
+    "E8": [
+      "decline",
+      "decline",
+      "lateV3",
+      "lateV3",
+      "release"
+    ],
+    "E9": [
+      "v4",
+      "release"
+    ]
+  }
+}

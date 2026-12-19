@@ -13,6 +13,47 @@ This example uses fictional customer and manufacturer names, dummy file referenc
 
 The [sample trace](trace.json) demonstrates the *shape* of the lifecycle only. It is not evidence that a production workflow has been implemented or a part manufactured.
 
+## Test E
+
+[Try the interactive scenario](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-e) · [Message fixtures](test-e.json) · [Replay](test-e.mjs) · [Tests](../../tests/test-e.test.mjs)
+
+[@suirindo asked](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7861180421) what happens if a buyer declines drawing v4 and an approval for v3 arrives late. In this example, the supplier has already received €480 for the v4 quote. The buyer's rejection closes the decision. A late message cannot reopen it or revert the drawing to v3.
+
+| Fictional receipt time (UTC) | Event | Effect |
+| --- | --- | --- |
+| 09:26 | Buyer declined v4 at 09:25 | Clear any active approval and hold production. |
+| 09:27 | An additional v3 approval signed at 09:14:30 arrives | Record the message as stale. Preserve the rejection and payment. |
+| 09:28 | The agent requests release | Hold both versions. Keep the payment reference `PaymentCheck-23`. |
+
+Open **Evidence so far** to compare issue and receipt times. Try the delayed **v4** approval too. It matches the current drawing, yet it was signed before the rejection. A version check alone would miss that distinction.
+
+### Run offline
+
+From the repository root with Node.js 24, run the tests and optionally print the Test E history.
+
+```sh
+node --test tests/test-e.test.mjs
+node --input-type=module -e "import { replay, scenarios } from './examples/cnc-manufacturing/test-e.mjs'; console.log(JSON.stringify(replay(scenarios.E), null, 2))"
+```
+
+The replay uses the [same order](paid-revision.json) and [snapshot checks](next-step.mjs) as A–D. It adds a history of decisions received for this order. The alternative v4 message was issued at 09:21. It is distinct from the fresh approval in C.
+
+| Case | What changes | Expected result |
+| --- | --- | --- |
+| E | Late v3 after refusal | Stale event recorded, release held |
+| E2 | Two copies of the original v3 approval | Ignore both copies, hold both attempts |
+| E3 | Late v4 and a duplicate after refusal | Decision stays closed |
+| E4 | v4 approval, refusal, same approval again | Refusal stands |
+| E5 | Valid v4 approval repeated before and after release | Return the first release on retry |
+| E6 | Equivalent approvals with distinct IDs, then stale v3 | Preserve the first v4 approval, release once |
+| E7 | Same message ID with changed content | Flag the conflict and hold |
+| E8 | Duplicate refusal and duplicate late v3 | Hold production |
+| E9 | Valid v4 approval without refusal | Release once |
+
+The final test permutes two copies each of the late v3 and v4 messages. With one rejection, all 30 distinct delivery orders held both requests. Without rejection, each of six controls yielded one simulated release and reused it on retry. **All messages arrived before the two release requests.** These are variations of one fictional order.
+
+The example assumes trusted inputs and serial processing in memory. It does not test concurrent writes, recovery, identity verification, real payments, refunds or a rejection received after release. Reopening a closed decision would need a separate explicit process. No model or network access is required.
+
 ## Paid order, revised drawing
 
 [Try the simulation](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#paid-revision) · [Inspect the JSON](paid-revision.json) · [Read the tests](../../tests/paid-revision.test.mjs)

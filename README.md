@@ -14,6 +14,8 @@ Each consequential transition has an immutable record identifier, version, prove
 
 ## Try the simulations
 
+- [Test E · Delayed approval](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-e) — The buyer declines v4. An earlier approval then arrives. [Replay the decision history and test 36 delivery orders](examples/cnc-manufacturing/README.md#test-e).
+
 - [Paid order, revised drawing](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#paid-revision) — Can production start when the buyer signed v3 and payment cleared for v4? [Inspect the records and run the four checks](examples/cnc-manufacturing/README.md#paid-order-revised-drawing).
 - [Full CNC order](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#cnc) — clarify a drawing, review a change and follow a simulated order through delivery.
 - [Personalised Games](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#games) — play a preview and see what happens when payment refers to an earlier version.

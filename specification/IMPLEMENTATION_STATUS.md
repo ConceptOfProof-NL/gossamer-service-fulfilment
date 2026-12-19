@@ -1,5 +1,9 @@
 # Implementation status
 
+## Test E · Delayed and duplicate decisions
+
+The [offline replay](../examples/cnc-manufacturing/README.md#test-e) records receipt order and retains the buyer's rejection even when an earlier approval arrives later. Nine scenarios and 36 message orderings were tested with synthetic inputs. Both release attempts were held in all 30 orderings with rejection. The six controls each returned one simulated release and reused it on retry. All messages preceded the release attempts. This exercise covers sequential processing in memory only.
+
 ## CNC payment and approval check · 18–19 December 2026
 
 The [public walkthrough](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#paid-revision) replays a paid order with an amended drawing. In the simulation, approval of v3 could not release v4. Approving v4 allowed release with the original v4 payment. Declining v4 kept the order on hold.
