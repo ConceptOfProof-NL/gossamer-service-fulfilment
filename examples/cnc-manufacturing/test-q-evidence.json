@@ -1,0 +1,328 @@
+[
+  {
+    "seq": 1,
+    "event": {
+      "id": "approve-1",
+      "kind": "approve",
+      "by": "buyer",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "verified": true,
+      "ref": "ServiceApproval-paid-3",
+      "decisionRevision": 0
+    },
+    "status": "APPLIED",
+    "authorityRevision": 0,
+    "decisionRevision": 1,
+    "active": [],
+    "revoked": [],
+    "transfer": null,
+    "approvalRef": "ServiceApproval-paid-3",
+    "verdict": "RELEASE_ELIGIBLE",
+    "first_blocking_gate": null
+  },
+  {
+    "seq": 2,
+    "event": {
+      "id": "stop-A",
+      "kind": "stop",
+      "by": "finance",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "verified": true,
+      "stop": "A"
+    },
+    "status": "APPLIED",
+    "authorityRevision": 0,
+    "decisionRevision": 2,
+    "active": [
+      "A"
+    ],
+    "revoked": [],
+    "transfer": null,
+    "approvalRef": "ServiceApproval-paid-3",
+    "verdict": "HOLD",
+    "first_blocking_gate": "stops"
+  },
+  {
+    "seq": 3,
+    "event": {
+      "id": "stop-B",
+      "kind": "stop",
+      "by": "technical",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "verified": true,
+      "stop": "B"
+    },
+    "status": "APPLIED",
+    "authorityRevision": 0,
+    "decisionRevision": 3,
+    "active": [
+      "A",
+      "B"
+    ],
+    "revoked": [],
+    "transfer": null,
+    "approvalRef": "ServiceApproval-paid-3",
+    "verdict": "HOLD",
+    "first_blocking_gate": "stops"
+  },
+  {
+    "seq": 4,
+    "event": {
+      "id": "lost-A",
+      "kind": "revoke",
+      "by": "registry",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "verified": true,
+      "actor": "finance"
+    },
+    "status": "APPLIED",
+    "authorityRevision": 1,
+    "decisionRevision": 3,
+    "active": [
+      "A",
+      "B"
+    ],
+    "revoked": [
+      "finance"
+    ],
+    "transfer": null,
+    "approvalRef": "ServiceApproval-paid-3",
+    "verdict": "HOLD",
+    "first_blocking_gate": "stops"
+  },
+  {
+    "seq": 5,
+    "event": {
+      "id": "transfer-A",
+      "kind": "transfer",
+      "by": "registry",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "verified": true,
+      "path": {
+        "rule": "replace-finance-v1",
+        "delegator": "registry",
+        "successor": "C",
+        "issuer": "finance",
+        "stop": "A",
+        "scope": {
+          "order": "fictional-cnc-001",
+          "version": 4,
+          "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+          "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+          "action": "production"
+        },
+        "loss": "lost-A",
+        "transfer": "transfer-A"
+      }
+    },
+    "status": "APPLIED",
+    "authorityRevision": 2,
+    "decisionRevision": 3,
+    "active": [
+      "A",
+      "B"
+    ],
+    "revoked": [
+      "finance"
+    ],
+    "transfer": {
+      "rule": "replace-finance-v1",
+      "delegator": "registry",
+      "successor": "C",
+      "issuer": "finance",
+      "stop": "A",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "loss": "lost-A",
+      "transfer": "transfer-A"
+    },
+    "approvalRef": "ServiceApproval-paid-3",
+    "verdict": "HOLD",
+    "first_blocking_gate": "stops"
+  },
+  {
+    "seq": 6,
+    "event": {
+      "id": "withdraw-A",
+      "kind": "withdraw",
+      "by": "C",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "verified": true,
+      "stop": "A",
+      "path": {
+        "rule": "replace-finance-v1",
+        "delegator": "registry",
+        "successor": "C",
+        "issuer": "finance",
+        "stop": "A",
+        "scope": {
+          "order": "fictional-cnc-001",
+          "version": 4,
+          "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+          "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+          "action": "production"
+        },
+        "loss": "lost-A",
+        "transfer": "transfer-A"
+      },
+      "authorityRevision": 2
+    },
+    "status": "APPLIED",
+    "authorityRevision": 2,
+    "decisionRevision": 4,
+    "active": [
+      "B"
+    ],
+    "revoked": [
+      "finance"
+    ],
+    "transfer": {
+      "rule": "replace-finance-v1",
+      "delegator": "registry",
+      "successor": "C",
+      "issuer": "finance",
+      "stop": "A",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "loss": "lost-A",
+      "transfer": "transfer-A"
+    },
+    "approvalRef": null,
+    "verdict": "HOLD",
+    "first_blocking_gate": "stops"
+  },
+  {
+    "seq": 7,
+    "event": {
+      "id": "withdraw-B",
+      "kind": "withdraw",
+      "by": "technical",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "verified": true,
+      "stop": "B",
+      "authorityRevision": 2
+    },
+    "status": "APPLIED",
+    "authorityRevision": 2,
+    "decisionRevision": 5,
+    "active": [],
+    "revoked": [
+      "finance"
+    ],
+    "transfer": {
+      "rule": "replace-finance-v1",
+      "delegator": "registry",
+      "successor": "C",
+      "issuer": "finance",
+      "stop": "A",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "loss": "lost-A",
+      "transfer": "transfer-A"
+    },
+    "approvalRef": null,
+    "verdict": "HOLD",
+    "first_blocking_gate": "approval"
+  },
+  {
+    "seq": 8,
+    "event": {
+      "id": "approve-2",
+      "kind": "approve",
+      "by": "buyer",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "verified": true,
+      "ref": "fixture:fresh-v4",
+      "decisionRevision": 5
+    },
+    "status": "APPLIED",
+    "authorityRevision": 2,
+    "decisionRevision": 6,
+    "active": [],
+    "revoked": [
+      "finance"
+    ],
+    "transfer": {
+      "rule": "replace-finance-v1",
+      "delegator": "registry",
+      "successor": "C",
+      "issuer": "finance",
+      "stop": "A",
+      "scope": {
+        "order": "fictional-cnc-001",
+        "version": 4,
+        "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+        "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+        "action": "production"
+      },
+      "loss": "lost-A",
+      "transfer": "transfer-A"
+    },
+    "approvalRef": "fixture:fresh-v4",
+    "verdict": "RELEASE_ELIGIBLE",
+    "first_blocking_gate": null
+  }
+]

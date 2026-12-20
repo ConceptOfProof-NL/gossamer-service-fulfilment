@@ -110,6 +110,32 @@ node tests/test-no.test.mjs --compare
 
 Inspect `first_blocking_gate` and the skipped checks marked `NOT_EVALUATED` alongside the active stop IDs. The restart exercise reconstructs a temporary journal in fresh Node processes. The browser replays selected results. The tests assume fictional identity and signature checks. They do not cover a mid-write crash, distributed processing or real production. These are local checks by the authors. Independent review remains open.
 
+## Test Q
+
+[Interactive replay](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-q) · [Simulation](test-q.mjs) · [Eight-event trace](test-q-evidence.json) · [Tests](../../tests/test-q.test.mjs)
+
+What happens when the person allowed to withdraw a stop changes, but the order stays on hold? [@suirindo proposed separate revisions](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7887318793) and [reported replaying duplicates in Test O](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7889838765). Test Q builds on that question. The results here are our own local simulation.
+
+The supplier keeps two counters for one fictional order. The authority revision changes when the register revokes or transfers authority. A withdrawal must cite the current authority revision and pass the existing Test O checks for actor, stop and scope. The decision revision changes when the active stops, approval reference or eligibility change. A buyer approval must cite the current decision revision.
+
+| Event | Authority revision | Decision revision | Active stops | Outcome |
+|---|---:|---:|---|---|
+| Finance loses authority after A and B stopped the order | 1 | 3 | A, B | Hold |
+| Register transfers A to C | 2 | 3 | A, B | Hold |
+| C withdraws A citing authority revision 2 | 2 | 4 | B | Hold |
+| Technical team withdraws B | 2 | 5 | None | Await approval |
+| Buyer approves decision revision 5 | 2 | 6 | None | Eligible only |
+
+From the repository root with Node.js 24 and no additional packages, run
+
+```sh
+node --test tests/test-q.test.mjs
+```
+
+The 41 checks include all six orders of duplicate transfer, withdrawal A and original approval at two checkpoints, after A and after B. Compare both counters and the full state after every duplicate. All twelve sequences preserved state. The original approval could not authorise the changed record. Reusing an ID with different content produces an ID conflict. A correctly scoped but premature attempt consumes its ID.
+
+One open question is whether each stop should have its own authority revision. A single order-wide revision can invalidate a pending withdrawal of B when only A changes hands. This exercise uses fixed identities and events, simulated verification and sequential replay. It tests no real signatures, concurrent writers, model behaviour, production equipment or commercial outcomes.
+
 ## Test H
 
 [Try the stale decision scenario](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-h) · [Simulation](test-h.mjs) · [Seven checks](../../tests/test-h.test.mjs) · [Question from @suirindo](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7868129355)
