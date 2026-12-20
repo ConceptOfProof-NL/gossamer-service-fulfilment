@@ -52,6 +52,8 @@ Technical validation, ecosystem engagement and commercial validation are tracked
 
 ## Participation
 
+Tommie Mathe, representing Concept of Proof B.V., participates in the [W3C Agentic Web Community Group](https://www.w3.org/community/awcg/participants). Gossamer is an independent initiative. Participation does not imply W3C endorsement.
+
 Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). For questions about the [Gossamer initiative](https://conceptofproof.nl/gossamer-initiative/), contact [gossamer@conceptofproof.nl](mailto:gossamer@conceptofproof.nl).
 
 ## Licensing
