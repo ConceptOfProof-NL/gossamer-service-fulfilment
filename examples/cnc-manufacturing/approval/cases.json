@@ -1,0 +1,3200 @@
+[
+  {
+    "id": "R01",
+    "name": "Material change, same quote",
+    "policy": "current-grant-required",
+    "expected": "ELIGIBLE_ONLY",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ELIGIBLE_ONLY",
+        "eligible": true,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "name": "Replay original approval",
+    "policy": "current-grant-required",
+    "expected": "WRONG_SCOPE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "fixture:fresh-v4",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 4,
+            "material": "fictional-A",
+            "decision": 6,
+            "quote": "Q1"
+          }
+        },
+        "observed": "WRONG_SCOPE",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "name": "Agent resumes old version",
+    "policy": "current-grant-required",
+    "expected": "WRONG_SCOPE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "check-4",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "fixture:fresh-v4",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 4,
+            "material": "fictional-A",
+            "decision": 6,
+            "quote": "Q1"
+          }
+        },
+        "observed": "WRONG_SCOPE",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "name": "No assessment",
+    "policy": "current-grant-required",
+    "expected": "ASSESSMENT_REQUIRED",
+    "steps": [
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ASSESSMENT_REQUIRED",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "name": "Buyer self-assesses",
+    "policy": "current-grant-required",
+    "expected": "WRONG_ASSESSOR",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "buyer-A",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "WRONG_ASSESSOR",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "name": "Agent self-assesses",
+    "policy": "current-grant-required",
+    "expected": "WRONG_ASSESSOR",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "agent",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "WRONG_ASSESSOR",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "name": "Unresolved materiality",
+    "policy": "current-grant-required",
+    "expected": "ESCALATE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "uncertain",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ESCALATE",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "name": "Same price asserted as sufficient",
+    "policy": "current-grant-required",
+    "expected": "ESCALATE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "same-price",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ESCALATE",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "name": "Employee without authority",
+    "policy": "current-grant-required",
+    "expected": "NO_BUYER_AUTHORITY",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "employee",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "NO_BUYER_AUTHORITY",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "name": "Reviewer is not approver",
+    "policy": "current-grant-required",
+    "expected": "NO_BUYER_AUTHORITY",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "reviewer",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "NO_BUYER_AUTHORITY",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "name": "Agent copies buyer grant",
+    "policy": "current-grant-required",
+    "expected": "MANDATE_EXCEEDED",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "agent",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "MANDATE_EXCEEDED",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "name": "Browser attempts approval",
+    "policy": "current-grant-required",
+    "expected": "NO_BUYER_AUTHORITY",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "browser",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "NO_BUYER_AUTHORITY",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "name": "Implied approval",
+    "policy": "current-grant-required",
+    "expected": "EXPLICIT_APPROVAL_REQUIRED",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": false,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "EXPLICIT_APPROVAL_REQUIRED",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "name": "Approval on different order",
+    "policy": "current-grant-required",
+    "expected": "WRONG_SCOPE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "other",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "WRONG_SCOPE",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "name": "Approval for another quote",
+    "policy": "current-grant-required",
+    "expected": "WRONG_SCOPE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "other"
+          }
+        },
+        "observed": "WRONG_SCOPE",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R16",
+    "name": "Same version, changed material",
+    "policy": "current-grant-required",
+    "expected": "WRONG_SCOPE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "other",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "WRONG_SCOPE",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R17",
+    "name": "Changed decision",
+    "policy": "current-grant-required",
+    "expected": "WRONG_SCOPE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 6,
+            "quote": "Q1"
+          }
+        },
+        "observed": "WRONG_SCOPE",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R18",
+    "name": "Old approval ID recycled",
+    "policy": "current-grant-required",
+    "expected": "INVALID_APPROVAL_ID",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "fixture:fresh-v4",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "INVALID_APPROVAL_ID",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R19",
+    "name": "Old reference against current version",
+    "policy": "current-grant-required",
+    "expected": "APPROVAL_MISMATCH",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "fixture:fresh-v4",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_MISMATCH",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R20",
+    "name": "No renewed approval",
+    "policy": "current-grant-required",
+    "expected": "NO_NEW_APPROVAL",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "NO_NEW_APPROVAL",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R21",
+    "name": "Agent requests direct execution",
+    "policy": "current-grant-required",
+    "expected": "MANDATE_EXCEEDED",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "produce",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "MANDATE_EXCEEDED",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R22",
+    "name": "Supplier stops after consent",
+    "policy": "current-grant-required",
+    "expected": "SUPPLIER_STOP",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "stop",
+          "kind": "stop",
+          "by": "supplier"
+        },
+        "observed": "STOP_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "SUPPLIER_STOP",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R23",
+    "name": "Registry unavailable",
+    "policy": "current-grant-required",
+    "expected": "AUTHORITY_UNKNOWN",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "unknown",
+          "kind": "unavailable",
+          "by": "registry"
+        },
+        "observed": "AUTHORITY_UNKNOWN",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "AUTHORITY_UNKNOWN",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R24",
+    "name": "Policy unresolved",
+    "policy": "unknown",
+    "expected": "POLICY_UNKNOWN",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "POLICY_UNKNOWN",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "POLICY_UNKNOWN",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "POLICY_UNKNOWN",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R25",
+    "name": "Transfer before signing",
+    "policy": "current-grant-required",
+    "expected": "NO_BUYER_AUTHORITY",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "transfer",
+          "kind": "transfer",
+          "by": "registry"
+        },
+        "observed": "TRANSFERRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "NO_BUYER_AUTHORITY",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R26",
+    "name": "Transfer before signing, retain policy",
+    "policy": "valid-at-signing",
+    "expected": "NO_BUYER_AUTHORITY",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "transfer",
+          "kind": "transfer",
+          "by": "registry"
+        },
+        "observed": "TRANSFERRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "NO_BUYER_AUTHORITY",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R27",
+    "name": "Transfer after signing, recheck",
+    "policy": "current-grant-required",
+    "expected": "GRANT_CHANGED",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "transfer",
+          "kind": "transfer",
+          "by": "registry"
+        },
+        "observed": "TRANSFERRED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "GRANT_CHANGED",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R28",
+    "name": "Transfer after signing, retain",
+    "policy": "valid-at-signing",
+    "expected": "ELIGIBLE_ONLY",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "transfer",
+          "kind": "transfer",
+          "by": "registry"
+        },
+        "observed": "TRANSFERRED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ELIGIBLE_ONLY",
+        "eligible": true,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R29",
+    "name": "Explicit revocation, recheck",
+    "policy": "current-grant-required",
+    "expected": "REVOKED",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "void",
+          "kind": "revoke",
+          "by": "registry",
+          "ref": "approval-5"
+        },
+        "observed": "APPROVAL_REVOKED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVOKED",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R30",
+    "name": "Explicit revocation, retain",
+    "policy": "valid-at-signing",
+    "expected": "REVOKED",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "void",
+          "kind": "revoke",
+          "by": "registry",
+          "ref": "approval-5"
+        },
+        "observed": "APPROVAL_REVOKED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVOKED",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R31",
+    "name": "Successor signs after hold",
+    "policy": "current-grant-required",
+    "expected": "ELIGIBLE_ONLY",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "transfer",
+          "kind": "transfer",
+          "by": "registry"
+        },
+        "observed": "TRANSFERRED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "GRANT_CHANGED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "approval-B",
+          "kind": "approve",
+          "by": "buyer-B",
+          "grant": "B1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-B"
+      },
+      {
+        "event": {
+          "id": "check-B",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-B",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ELIGIBLE_ONLY",
+        "eligible": true,
+        "approval": "approval-B"
+      }
+    ]
+  },
+  {
+    "id": "R32",
+    "name": "Stale reference after successor signs",
+    "policy": "current-grant-required",
+    "expected": "APPROVAL_MISMATCH",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "transfer",
+          "kind": "transfer",
+          "by": "registry"
+        },
+        "observed": "TRANSFERRED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "approval-B",
+          "kind": "approve",
+          "by": "buyer-B",
+          "grant": "B1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-B"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_MISMATCH",
+        "eligible": false,
+        "approval": "approval-B"
+      }
+    ]
+  },
+  {
+    "id": "R33",
+    "name": "Revision after signing",
+    "policy": "current-grant-required",
+    "expected": "WRONG_SCOPE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "change",
+          "kind": "revise",
+          "by": "supplier",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 6,
+            "material": "fictional-C",
+            "decision": 8,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REASSESS",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "WRONG_SCOPE",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R34",
+    "name": "Reassess and approve v6",
+    "policy": "current-grant-required",
+    "expected": "ELIGIBLE_ONLY",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "change",
+          "kind": "revise",
+          "by": "supplier",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 6,
+            "material": "fictional-C",
+            "decision": 8,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REASSESS",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "review-6",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 6,
+            "material": "fictional-C",
+            "decision": 8,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-6",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 6,
+            "material": "fictional-C",
+            "decision": 8,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-6"
+      },
+      {
+        "event": {
+          "id": "check-6",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-6",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 6,
+            "material": "fictional-C",
+            "decision": 8,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ELIGIBLE_ONLY",
+        "eligible": true,
+        "approval": "approval-6"
+      }
+    ]
+  },
+  {
+    "id": "R35",
+    "name": "Early attempt cannot become valid by retry",
+    "policy": "current-grant-required",
+    "expected": "DUPLICATE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "NO_NEW_APPROVAL",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "DUPLICATE",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R36",
+    "name": "Duplicate approval",
+    "policy": "current-grant-required",
+    "expected": "DUPLICATE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "DUPLICATE",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R37",
+    "name": "Same ID, different actor",
+    "policy": "current-grant-required",
+    "expected": "ID_CONFLICT",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "agent",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ID_CONFLICT",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R38",
+    "name": "Duplicate resume",
+    "policy": "current-grant-required",
+    "expected": "DUPLICATE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ELIGIBLE_ONLY",
+        "eligible": true,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "DUPLICATE",
+        "eligible": true,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R39",
+    "name": "Fresh ID, same request",
+    "policy": "current-grant-required",
+    "expected": "ALREADY_ELIGIBLE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ELIGIBLE_ONLY",
+        "eligible": true,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-again",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ALREADY_ELIGIBLE",
+        "eligible": true,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R40",
+    "name": "Delayed approval after explicit void",
+    "policy": "current-grant-required",
+    "expected": "INVALID_APPROVAL_ID",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "void",
+          "kind": "revoke",
+          "by": "registry",
+          "ref": "approval-5"
+        },
+        "observed": "APPROVAL_REVOKED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "INVALID_APPROVAL_ID",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R41",
+    "name": "Transfer then successor signs, new check required",
+    "policy": "current-grant-required",
+    "expected": "DUPLICATE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "transfer",
+          "kind": "transfer",
+          "by": "registry"
+        },
+        "observed": "TRANSFERRED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "GRANT_CHANGED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "approval-B",
+          "kind": "approve",
+          "by": "buyer-B",
+          "grant": "B1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-B"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "DUPLICATE",
+        "eligible": false,
+        "approval": "approval-B"
+      }
+    ]
+  },
+  {
+    "id": "R42",
+    "name": "Forged transfer",
+    "policy": "current-grant-required",
+    "expected": "UNKNOWN_EVENT",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "transfer",
+          "kind": "transfer",
+          "by": "agent"
+        },
+        "observed": "UNKNOWN_EVENT",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R43",
+    "name": "Missing identifier",
+    "policy": "current-grant-required",
+    "expected": "INVALID_ID",
+    "steps": [
+      {
+        "event": {
+          "id": "",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "INVALID_ID",
+        "eligible": false,
+        "approval": null
+      }
+    ]
+  },
+  {
+    "id": "R44",
+    "name": "Revocation after eligibility",
+    "policy": "current-grant-required",
+    "expected": "REVOKED",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ELIGIBLE_ONLY",
+        "eligible": true,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "void",
+          "kind": "revoke",
+          "by": "registry",
+          "ref": "approval-5"
+        },
+        "observed": "APPROVAL_REVOKED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-again",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVOKED",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R45",
+    "name": "Revoked then duplicate request",
+    "policy": "current-grant-required",
+    "expected": "DUPLICATE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ELIGIBLE_ONLY",
+        "eligible": true,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "void",
+          "kind": "revoke",
+          "by": "registry",
+          "ref": "approval-5"
+        },
+        "observed": "APPROVAL_REVOKED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "DUPLICATE",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R46",
+    "name": "Agent suspended, consent intact",
+    "policy": "current-grant-required",
+    "expected": "AGENT_SUSPENDED",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "suspend-agent",
+          "kind": "suspend",
+          "by": "registry",
+          "agent": "agent"
+        },
+        "observed": "MANDATE_SUSPENDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "AGENT_SUSPENDED",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R47",
+    "name": "Agent suspended, retain policy",
+    "policy": "valid-at-signing",
+    "expected": "AGENT_SUSPENDED",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "suspend-agent",
+          "kind": "suspend",
+          "by": "registry",
+          "agent": "agent"
+        },
+        "observed": "MANDATE_SUSPENDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "AGENT_SUSPENDED",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R48",
+    "name": "Agent suspended after eligibility, duplicate request",
+    "policy": "current-grant-required",
+    "expected": "DUPLICATE",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ELIGIBLE_ONLY",
+        "eligible": true,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "suspend-agent",
+          "kind": "suspend",
+          "by": "registry",
+          "agent": "agent"
+        },
+        "observed": "MANDATE_SUSPENDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "DUPLICATE",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  },
+  {
+    "id": "R49",
+    "name": "Agent suspended after eligibility, new check",
+    "policy": "current-grant-required",
+    "expected": "AGENT_SUSPENDED",
+    "steps": [
+      {
+        "event": {
+          "id": "review-5",
+          "kind": "assess",
+          "by": "reviewer",
+          "assessment": "material",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "REVIEW_REQUIRED",
+        "eligible": false,
+        "approval": null
+      },
+      {
+        "event": {
+          "id": "approval-5",
+          "kind": "approve",
+          "by": "buyer-A",
+          "grant": "A1",
+          "explicit": true,
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "APPROVAL_RECORDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-5",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "ELIGIBLE_ONLY",
+        "eligible": true,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "suspend-agent",
+          "kind": "suspend",
+          "by": "registry",
+          "agent": "agent"
+        },
+        "observed": "MANDATE_SUSPENDED",
+        "eligible": false,
+        "approval": "approval-5"
+      },
+      {
+        "event": {
+          "id": "check-again",
+          "kind": "resume",
+          "by": "agent",
+          "ref": "approval-5",
+          "mandate": "request-check-only",
+          "target": {
+            "order": "fictional-cnc-001",
+            "action": "production",
+            "version": 5,
+            "material": "fictional-B",
+            "decision": 7,
+            "quote": "Q1"
+          }
+        },
+        "observed": "AGENT_SUSPENDED",
+        "eligible": false,
+        "approval": "approval-5"
+      }
+    ]
+  }
+]

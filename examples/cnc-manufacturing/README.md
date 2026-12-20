@@ -110,6 +110,11 @@ node tests/test-no.test.mjs --compare
 
 Inspect `first_blocking_gate` and the skipped checks marked `NOT_EVALUATED` alongside the active stop IDs. The restart exercise reconstructs a temporary journal in fresh Node processes. The browser replays selected results. The tests assume fictional identity and signature checks. They do not cover a mid-write crash, distributed processing or real production. These are local checks by the authors. Independent review remains open.
 
+## Tests R and R2
+
+- [Test R · Who can sign?](https://conceptofproof.nl/gossamer-initiative/test-r.html#r) — Compare two buyer policies after a transfer of authority. [Replay 49 cases](approval/).
+- [Test R2 · What would you do?](https://conceptofproof.nl/gossamer-initiative/test-r.html#r2) — Compare a decision with four models. [Recount 120 choices and their outcomes](approval/).
+
 ## Test Q
 
 [Interactive replay](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-q) · [Simulation](test-q.mjs) · [Eight-event trace](test-q-evidence.json) · [Tests](../../tests/test-q.test.mjs)
