@@ -14,6 +14,8 @@ Each consequential transition has an immutable record identifier, version, prove
 
 ## Try the simulations
 
+- [Test P2 · Switch channels](https://conceptofproof.nl/gossamer-initiative/test-p2.html) — Compare a channel outage with an order hold. [Inspect the method and replay the counts](examples/cnc-manufacturing/p2/).
+
 - [Test H · A stale decision](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-h) — The service receives a rejection before the agent does. [Compare decision revisions](examples/cnc-manufacturing/README.md#test-h).
 - [Test I · What did the buyer approve?](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-i) — The price stays at €480 while the tolerance changes. [Compare the two specifications and quotes](examples/cnc-manufacturing/README.md#test-i).
 - [Test K · Which decision commits first?](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-k) — Race a rejection against a release. [Reproduce the two-writer check](examples/cnc-manufacturing/README.md#test-k).
