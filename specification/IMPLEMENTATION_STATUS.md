@@ -1,5 +1,9 @@
 # Implementation status
 
+## CNC simulations · 20 December 2026
+
+[Test K](../examples/cnc-manufacturing/README.md#test-k) exercises two concurrent writers on one local SQLite database. [Test L](../examples/cnc-manufacturing/README.md#test-l) separates a fixed comparison of clauses from approval of an exact record. [Test M](../examples/cnc-manufacturing/README.md#test-m) compares a single-approval check with an experimental policy for independent stops. The interactive examples replay selected outcomes. All use synthetic data. No live authority checks, distributed execution, automatic cancellation or manufacturing are involved.
+
 ## CNC decision and scope checks
 
 [Test H](../examples/cnc-manufacturing/README.md#test-h) compares an agent's cached decision with the service's current decision in seven offline cases. [Test I](../examples/cnc-manufacturing/README.md#test-i) checks specification and quote identity in nine cases. Both simulate a single order in memory. The walkthroughs replay selected paths. No concurrent writes, durable transactions, identity verification, real payments or manufacturing are tested.

@@ -13,6 +13,58 @@ This example uses fictional customer and manufacturer names, dummy file referenc
 
 The [sample trace](trace.json) demonstrates the *shape* of the lifecycle only. It is not evidence that a production workflow has been implemented or a part manufactured.
 
+## Test K
+
+[Try both commit orders](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-k) · [Simulation](test-k.mjs) · [Tests](../../tests/test-klm.test.mjs) · [@suirindo’s suggestion](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7876218054)
+
+The buyer rejects drawing v4 while a release request cites decision revision 1. Two worker threads use separate connections to one temporary SQLite database. Each writer starts a write transaction before reading the current order. State, request outcome, receipt and audit entry commit together. The log sequence orders committed writes.
+
+| First commit | Second operation | Same request retried |
+| --- | --- | --- |
+| Rejection | Release blocked, no receipt | Prior block |
+| Release | Record late rejection for review | Original receipt only |
+
+The first two trials force each order by making one writer encounter the other writer’s lock. Another 100 start from a shared signal. In the initial local run, rejection committed first 42 times and release first 58 times. The split varies between runs. Check receipt counts and history rather than a particular split. Each trial also checks a new request using the old revision and a changed scope using the original request key.
+
+A late rejection remains visible. Cancellation after release is a separate, unresolved decision. This exercise covers a single database. It does not simulate a network partition, process crash or physical cancellation. The browser replays the two controlled traces.
+
+## Test L
+
+[Compare the clauses](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-l) · [Simulation](test-l.mjs) · [Tests](../../tests/test-klm.test.mjs) · [Xinghua Zhao’s suggestion](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7876008774)
+
+The fictional supplier calls all 12 changes editorial. Each comparison records the clause, original and proposed values, source, comparison rule and assessor. The assessor is a small table of fixture rules. No human reviewer or automated language interpretation was used.
+
+| Cases | What changes | Outcome |
+| --- | --- | --- |
+| L1–L4 | Internal routing, numeric formatting, units, spelling | Equivalent under the listed rules |
+| L5–L8 | Tolerance, price, deadline, required evidence | Material |
+| L9–L10 | Unspecified fit or timing | Unresolved, seek qualified review |
+| L11–L12 | Multiple clauses | Material, with an unresolved clause also retained in L12 |
+
+The original specification permits ±0.05 mm, or ±50 µm. A change to ±0.10 mm doubles the allowed deviation even at €480. Delivery terms and evidence obligations come from a fictional annex. An unknown value cannot earn an editorial exemption.
+
+Only the routing note sits outside the approved records. The three equivalent edits inside the specification still fail the original specialist hash check. Updating just that comparison in a simulation exposes the next requirement, a buyer approval covering the new record. Both unchanged and newly approved reference pairs pass. Equivalence alone grants no permission.
+
+## Test M
+
+[Try independent stops](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-m) · [Simulation](test-m.mjs) · [Tests](../../tests/test-klm.test.mjs) · [Related discussion of independent grounds](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7876218054)
+
+This fictional policy assumes verified identities and one order. One approval can suffice. Each equally empowered signer can independently stop release within scope. Only the same still-authorized signer can withdraw that stop by reference. Withdrawal clears earlier approvals. A fresh approval is required and cannot erase another signer’s stop. These are choices for this experiment.
+
+- M1–M3 compare arrival order and duplicates. Evidence sequence advances on every arrival. Decision revision advances on a change in eligibility, scope, grounds or approving signers.
+- M4–M10 check additional stops, withdrawal, revocation and unrecognized signers. M11–M17 cover other versions, co-approval, narrowed scope and outstanding operational checks.
+- M18–M21 check additional grounds, distinct stop IDs, replayed approval and a second independent stop that survives fresh approval.
+
+Of 21 final states, 18 were held and three were eligible. In eight cases the existing single-approval function returned RELEASE when given only an approval and the operational checks. The extra policy blocked those cases using information outside that function. These selected examples do not estimate a real-world failure rate.
+
+### Run Tests K, L and M locally
+
+Use Node.js 24 from the repository root. No dependencies or network access are required. The race uses a temporary directory and removes its own database afterwards.
+
+```sh
+node --test tests/test-klm.test.mjs
+```
+
 ## Test H
 
 [Try the stale decision scenario](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-h) · [Simulation](test-h.mjs) · [Seven checks](../../tests/test-h.test.mjs) · [Question from @suirindo](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7868129355)
