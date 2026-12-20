@@ -65,6 +65,51 @@ Use Node.js 24 from the repository root. No dependencies or network access are r
 node --test tests/test-klm.test.mjs
 ```
 
+## Test N
+
+[Compare the policies](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-n) · [Simulation](test-no.mjs) · [Checks](../../tests/test-no.test.mjs) · [Xinghua Zhao’s suggestion](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7878931689)
+
+Can the supplier still rely on an earlier review? In L3 the buyer approved ±0.05 mm. A reviewer confirms that ±50 µm means the same thing. The rewritten specification has a different hash. The original decision remains intact.
+
+Compare **N2 and N3** for an independent reproduction. Both use the same certificate issued at 09:30 UTC, the same revocation at 09:45 and the same check at 10:00 on 13 December 2026. Only the survival rule changes.
+
+| Case | Reliance on the comparison | Buyer check |
+| --- | --- | --- |
+| N2 · no exception | NOT_EVALUABLE, seek a new review | REQUEST_APPROVAL |
+| N3 · preserve-existing-bore-certificates-v1 | ALLOW under the named rule | REQUEST_APPROVAL |
+
+The exception covers only a valid earlier certificate within its original scope. It cannot cure expiry or lack of authority at issue. N1–N16 also cover a replacement reviewer, a later material change, missing evidence and time boundaries. Validity ends at the exact UTC expiry instant. The buyer check is the separate L3 result after a simulated specialist refresh. The experiment grants no automatic approval for a rewrite.
+
+## Test O
+
+[Follow the stops](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-o) · [Simulation](test-no.mjs) · [Checks](../../tests/test-no.test.mjs) · [@suirindo’s proposal](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7881187259) · [Xinghua Zhao’s follow-up](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7881687111)
+
+In this M21 variation, A and B identify stops. A separate buyer approved the order. The finance issuer loses authority. A registry rule allows C to take responsibility for A. The withdrawal must separately reference that authority path and stop.
+
+| Event | Active IDs | Revision | Outcome |
+| --- | --- | ---: | --- |
+| Two stops | A, B | 3 | HOLD |
+| Finance authority ends | A, B | 4 | HOLD |
+| Responsibility transfers to C | A, B | 5 | HOLD |
+| C explicitly withdraws A | B | 6 | HOLD |
+| Restart and replay transfer, withdrawal and old approval | B | 6 | HOLD |
+| Technical issuer withdraws B, old approval replayed | None | 7 | HOLD |
+| Fresh buyer approval | None | 8 | RELEASE_ELIGIBLE |
+
+This policy counts a change of authority as a decision revision. Duplicate arrivals advance the evidence sequence only. Each withdrawal clears earlier approvals. O1–O11 check the sequence, O12–O22 cover invalid events and O23 repeats the same approval. O24 deliberately removes A too early in a copy of the transfer result. HOLD still matches, but the ID check detects the error.
+
+### Reproduce N and O
+
+Use Node.js 24 in the repository root. The first command runs all 40 checks. The optional second command writes a new `tests/test-no-evidence.json` containing the comparison inputs, ordered checks, event trace and negative control. The third compares a new run to that file.
+
+```sh
+node --test tests/test-no.test.mjs
+node tests/test-no.test.mjs --evidence
+node tests/test-no.test.mjs --compare
+```
+
+Inspect `first_blocking_gate` and the skipped checks marked `NOT_EVALUATED` alongside the active stop IDs. The restart exercise reconstructs a temporary journal in fresh Node processes. The browser replays selected results. The tests assume fictional identity and signature checks. They do not cover a mid-write crash, distributed processing or real production. These are local checks by the authors. Independent review remains open.
+
 ## Test H
 
 [Try the stale decision scenario](https://conceptofproof.nl/gossamer-initiative/walkthrough.html#test-h) · [Simulation](test-h.mjs) · [Seven checks](../../tests/test-h.test.mjs) · [Question from @suirindo](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7868129355)
