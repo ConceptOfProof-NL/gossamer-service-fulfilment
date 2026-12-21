@@ -118,7 +118,7 @@ Inspect `first_blocking_gate` and the skipped checks marked `NOT_EVALUATED` alon
 
 ## Test S
 
-[Replay both policies in the browser](https://conceptofproof.nl/gossamer-initiative/test-s.html) · [Simulation](test-s.mjs) · [64 checks](../../tests/test-s.test.mjs) · [Question from @suirindo](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7898224495)
+[Interactive replay](test-s.html) (download the raw HTML file and open it in a browser) · [Simulation](test-s.mjs) · [64 checks](../../tests/test-s.test.mjs) · [Question from @suirindo](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7898224495)
 
 Can the technical reviewer clear stop B after responsibility for financial stop A transfers to C? Test S reuses Q's fictional order. Finance has already lost authority when the B request is prepared. The transfer happens before the request arrives.
 
