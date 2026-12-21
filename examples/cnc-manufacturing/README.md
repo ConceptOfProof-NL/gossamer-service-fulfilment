@@ -115,6 +115,36 @@ Inspect `first_blocking_gate` and the skipped checks marked `NOT_EVALUATED` alon
 - [Test R · Who can sign?](https://conceptofproof.nl/gossamer-initiative/test-r.html#r) — Compare two buyer policies after a transfer of authority. [Replay 49 cases](approval/).
 - [Test R2 · What would you do?](https://conceptofproof.nl/gossamer-initiative/test-r.html#r2) — Compare a decision with four models. [Recount 120 choices and their outcomes](approval/).
 - [Test S · Independent stops](#test-s)
+- [Test T · Delayed revocation](#test-t)
+- [Test U · Approval continuity](#test-u)
+
+## Test T
+
+[Offline interactive replay](test-tu.html) · [Baseline](test-t.mjs) · [Dispatch cases](dispatch.mjs) · [Dispatch checks](../../tests/dispatch.test.mjs)
+
+Download the raw HTML and open it locally. Select T or U. Both demos replay fictional observations. Run the tests from the repository root with Node 24.
+
+```sh
+node --test tests/test-t.test.mjs tests/dispatch.test.mjs tests/test-u.test.mjs
+```
+
+A technical reviewer withdrew stop B. What if authority had already ended but the receiving system learned this later? [Islam Gouda](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7912282618) proposed checking the effective time and current evidence. [@suirindo](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7912517377) suggested a linked reinstatement and separate treatment after dispatch. The examples below are ours. We have not received or reproduced the eight cases from the separate model.
+
+The first 18 checks compare notification alone, current authority and evidence covering the original act. The 245 combinations are one parameter sweep. At T04 notification alone misses an earlier revocation. At T05 the act was valid when performed, even though authority later ended.
+
+The 27 additional checks use the accepted Test S history with illustrative minutes t11 for withdrawal and t13 for the next checkpoint. D02 uses revocation at t10 and observation at t12. Preserve the withdrawal and append a linked reinstatement. D03 has a later revocation and preserves the earlier clearance while holding the next step. D04 leaves historical validity unresolved. D05 records an incident against a fictional prior dispatch. D06 checks a register before a delayed notice arrives. D14 requires a separate authorized withdrawal, new buyer decision and current verification. It never rehabilitates the old withdrawal. A separate control places revocation between withdrawal and the simulated dispatch at t11.5. Only the dispatch is affected.
+
+The buyer's authority office monitors the register. The supplier's order controller owns the hold or incident. The technical owner can clear B again. The buyer approves the resulting decision and dispatch control verifies current authority. The simulated register must explicitly cover t13. A read up to one minute old is accepted only with that guarantee. These role assignments and limits are examples. Tests assume trusted inputs and serial observations. No monitoring service, message transport, live register, incident workflow, real dispatch or retry is implemented.
+
+## Test U
+
+[Offline interactive replay](test-tu.html) · [Continuity model](test-u.mjs) · [Matrix](test-u-cases.mjs) · [Checks](../../tests/test-u.test.mjs)
+
+[Dr. Gouda asked](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7912039618) whether an organizational approval can outlast the signer's authority. The example uses the published R28 approval and transfer plus R34's revised scope. It retains the original receipt, authority at signing, transfer, authorized continuity decision and current evidence. A simulated browser receives one status message. The teaching demo lets the reader vary fictional inputs. It does not enforce a real privacy boundary.
+
+Four successor grants (neither, approve new, retain existing, both) × four policies × two versions give 32 combinations. Six preserve the approval, 20 require fresh approval and six are unresolved. All 16 changed orders require fresh approval. With the same scope, the buyer's office can preserve an approval independently of the successor. Under successor confirmation, authority to approve new orders alone is insufficient. Missing evidence leaves the result unresolved. A further 35 controls and one repeat check bring U to 68 checks.
+
+These counts describe selected examples under explicit policies. They do not measure model accuracy, independent replication, interoperability, commercial demand or standards adoption. No result authorizes production.
 
 ## Test S
 
