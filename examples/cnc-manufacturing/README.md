@@ -118,6 +118,12 @@ Inspect `first_blocking_gate` and the skipped checks marked `NOT_EVALUATED` alon
 - [Test T · Delayed revocation](#test-t)
 - [Test U · Approval continuity](#test-u)
 
+## Test W
+
+[Operational responsibility](TEST-W.md) · [Interactive replay](https://conceptofproof.nl/gossamer-initiative/test-w.html#W02) · [Offline page](test-w.html)
+
+Vary receipt time and recipient while preserving the original production record. Compare six fictional cases with the results of 24 model assessments.
+
 ## Test V
 
 [Evidence before dispatch](TEST-V.md) · [Interactive replay](https://conceptofproof.nl/gossamer-initiative/test-v.html#G21) · [Offline page](test-v.html)
