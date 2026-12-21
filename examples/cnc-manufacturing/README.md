@@ -118,6 +118,12 @@ Inspect `first_blocking_gate` and the skipped checks marked `NOT_EVALUATED` alon
 - [Test T · Delayed revocation](#test-t)
 - [Test U · Approval continuity](#test-u)
 
+## Test V
+
+[Evidence before dispatch](TEST-V.md) · [Interactive replay](https://conceptofproof.nl/gossamer-initiative/test-v.html#G21) · [Offline page](test-v.html)
+
+Compare a supplier check, a buyer decision and a historical dispatch across 24 fictional orders. Toggle independent ordering evidence in G14 and G15. G21 retains an incident despite a positive check.
+
 ## Test T
 
 [Offline interactive replay](test-tu.html) · [Baseline](test-t.mjs) · [Dispatch cases](dispatch.mjs) · [Dispatch checks](../../tests/dispatch.test.mjs)

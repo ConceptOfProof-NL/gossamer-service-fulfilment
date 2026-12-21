@@ -19,6 +19,7 @@ Each consequential transition has an immutable record identifier, version, prove
 - [Test S · Independent stops](examples/cnc-manufacturing/README.md#test-s) · Compare the effect of a transfer and a revocation on a pending withdrawal.
 - [Test T · Delayed revocation](examples/cnc-manufacturing/README.md#test-t)
 - [Test U · Approval continuity](examples/cnc-manufacturing/README.md#test-u)
+- [Test V · Evidence before dispatch](examples/cnc-manufacturing/TEST-V.md) · [Interactive replay](https://conceptofproof.nl/gossamer-initiative/test-v.html#G21)
 
 - [Test P2 · Switch channels](https://conceptofproof.nl/gossamer-initiative/test-p2.html) — Compare a channel outage with an order hold. [Inspect the method and replay the counts](examples/cnc-manufacturing/p2/).
 
