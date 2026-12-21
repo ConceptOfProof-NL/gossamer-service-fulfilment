@@ -16,6 +16,7 @@ Each consequential transition has an immutable record identifier, version, prove
 
 - [Test R · Who can sign?](https://conceptofproof.nl/gossamer-initiative/test-r.html#r) — Compare two buyer policies after a transfer of authority. [Replay 49 cases](examples/cnc-manufacturing/approval/).
 - [Test R2 · What would you do?](https://conceptofproof.nl/gossamer-initiative/test-r.html#r2) — Compare a decision with four models. [Recount 120 choices and their outcomes](examples/cnc-manufacturing/approval/).
+- [Test S · Independent stops](examples/cnc-manufacturing/README.md#test-s) · Compare the effect of a transfer and a revocation on a pending withdrawal.
 
 - [Test P2 · Switch channels](https://conceptofproof.nl/gossamer-initiative/test-p2.html) — Compare a channel outage with an order hold. [Inspect the method and replay the counts](examples/cnc-manufacturing/p2/).
 

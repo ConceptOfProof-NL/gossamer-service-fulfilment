@@ -114,6 +114,34 @@ Inspect `first_blocking_gate` and the skipped checks marked `NOT_EVALUATED` alon
 
 - [Test R · Who can sign?](https://conceptofproof.nl/gossamer-initiative/test-r.html#r) — Compare two buyer policies after a transfer of authority. [Replay 49 cases](approval/).
 - [Test R2 · What would you do?](https://conceptofproof.nl/gossamer-initiative/test-r.html#r2) — Compare a decision with four models. [Recount 120 choices and their outcomes](approval/).
+- [Test S · Independent stops](#test-s)
+
+## Test S
+
+[Replay both policies in the browser](https://conceptofproof.nl/gossamer-initiative/test-s.html) · [Simulation](test-s.mjs) · [64 checks](../../tests/test-s.test.mjs) · [Question from @suirindo](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7898224495)
+
+Can the technical reviewer clear stop B after responsibility for financial stop A transfers to C? Test S reuses Q's fictional order. Finance has already lost authority when the B request is prepared. The transfer happens before the request arrives.
+
+| Condition | Order-wide authority revision | Independent authority revisions |
+| --- | --- | --- |
+| A transfers to C | B's binding (1) is stale at revision 2. A and B stay active. | B's revision stays at 0. Only B clears. A keeps the order on hold. |
+| Technical authority revoked, matching binding | B refused | B refused |
+| Shared grant revoked for both actors | Both refused | Both refused |
+| Stale A request | Refused | Refused |
+| Repeated withdrawal and buyer approval | One effect each | One effect each |
+| Register unavailable | Hold | Hold |
+
+The shared register is a simulated additional input in both arms. With the original pending request and a known revocation, the order-wide check stops at the version mismatch. The independent check reaches the shared denial. We also use matching bindings to isolate the denial. A separate local control replaces only B's grant and checks that its old request fails.
+
+After both stops clear, the buyer must approve decision revision 5. Only then does the simulation reach eligibility at revision 6. No production action runs. Each attempt ID is immutable. A fresh attempt can refer to the same fictional Q action after a rejection.
+
+Run from the repository root with Node 24 and no network access:
+
+~~~sh
+node --test tests/test-s.test.mjs tests/test-q.test.mjs
+~~~
+
+The 64 S checks include permutations and negative controls. The 41 Q checks remain separate. The experiment assumes independent stops and serial delivery. It checks the register as observed when each withdrawal arrives. A later notice cannot undo an earlier transition here. Real identity, concurrent writes, delayed visibility, commercial outcomes and independent replication of S remain untested.
 
 ## Test Q
 
