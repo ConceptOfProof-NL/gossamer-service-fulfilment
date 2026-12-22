@@ -118,6 +118,12 @@ Inspect `first_blocking_gate` and the skipped checks marked `NOT_EVALUATED` alon
 - [Test T · Delayed revocation](#test-t)
 - [Test U · Approval continuity](#test-u)
 
+## Test Y
+
+[Did the stop take effect?](TEST-Y.md) · [Missing evidence](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y01) · [An unrelated hold](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y21) · [Offline replay](test-y.html)
+
+Compare 24 fictional records and 96 model proposals. Hide individual records to see which conclusions survive.
+
 ## Test W
 
 [Operational responsibility](TEST-W.md) · [Interactive replay](https://conceptofproof.nl/gossamer-initiative/test-w.html#W02) · [Offline page](test-w.html)

@@ -21,6 +21,7 @@ Each consequential transition has an immutable record identifier, version, prove
 - [Test U · Approval continuity](examples/cnc-manufacturing/README.md#test-u)
 - [Test V · Evidence before dispatch](examples/cnc-manufacturing/TEST-V.md) · [Interactive replay](https://conceptofproof.nl/gossamer-initiative/test-v.html#G21)
 - [Test W · Operational responsibility](examples/cnc-manufacturing/TEST-W.md) · [Interactive replay](https://conceptofproof.nl/gossamer-initiative/test-w.html#W02)
+- [Test Y · Effective human intervention](examples/cnc-manufacturing/TEST-Y.md) · [Interactive replay](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y01)
 
 - [Test P2 · Switch channels](https://conceptofproof.nl/gossamer-initiative/test-p2.html) — Compare a channel outage with an order hold. [Inspect the method and replay the counts](examples/cnc-manufacturing/p2/).
 

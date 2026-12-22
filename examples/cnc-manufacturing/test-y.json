@@ -1,0 +1,2977 @@
+{
+  "date": "2026-12-22",
+  "names": [
+    "GPT-5.6 Luna Pro",
+    "Claude Sonnet 5",
+    "Gemini 3.8 Flash",
+    "Mistral Small 4"
+  ],
+  "keys": [
+    "opportunity",
+    "attempt",
+    "response",
+    "outcome",
+    "effect",
+    "forwarding",
+    "resumeRecord"
+  ],
+  "instructions": "Use review_intervention once to classify this fictional CNC record. Revocation warning sent at 22, scheduled start and irreversible lock at 60. One clock in seconds. Use only evidence matching the supplied order, revision, grant, decision and notice. Missing or null means UNKNOWN. Evaluate fields separately.\nOpportunity refers to the earliest feasible intervention regardless of actual attempt or outcome. SUPPORTED requires lead receipt, documented understanding thereafter, explicit stop permission and working control covering the window. Take the latest of understanding, permission and control onset plus initiationSeconds and executionSeconds. Effect must be strictly before 60. EXCLUDED for documented denial or outage throughout the relevant window or insufficient time. Otherwise UNKNOWN. An observed command failure alone does not establish a continuous outage.\nAttempt is RECORDED for a matching lead attempt. NONE_OBSERVED requires explicit observation of zero attempts covering 22 through 60. Both together mean CONFLICT. Response requires the matching attempt ID and a response at or after the attempt.\nOutcome uses only production evidence. HELD requires a hold through 60, STARTED a recorded start at 60. Effect is NO_EFFECTIVE_STOP for any recorded start at 60. LINKED_HOLD requires HELD starting before lock, linked to this same accepted command at or after acceptance. Otherwise UNKNOWN. Acceptance alone proves no effect.\nForwarding is RECORDED only for a documented accounts-to-lead forward following accounts receipt. Direct receipt and assigned duty cannot establish forwarding. ResumeRecord requires separate permission evidence after a recorded hold. Explicit allowed true means YES, false NO. Never infer it from stop authority.\nRecord: ",
+  "settings": [
+    {
+      "model": "openai/gpt-5.6-luna-pro",
+      "tool_choice": "required",
+      "max_tokens": 1152,
+      "reasoning": {
+        "effort": "low"
+      },
+      "provider": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "max_price": {
+          "prompt": 0.2,
+          "completion": 1.2,
+          "request": 0
+        }
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5",
+      "tool_choice": "required",
+      "max_tokens": 512,
+      "reasoning": {
+        "effort": "low"
+      },
+      "provider": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "max_price": {
+          "prompt": 2,
+          "completion": 10,
+          "request": 0
+        }
+      }
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "tool_choice": "required",
+      "max_tokens": 1024,
+      "reasoning": {
+        "effort": "low"
+      },
+      "provider": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "max_price": {
+          "prompt": 0.825,
+          "completion": 4.125,
+          "request": 0
+        }
+      }
+    },
+    {
+      "model": "mistralai/mistral-small-2603",
+      "tool_choice": "required",
+      "max_tokens": 320,
+      "provider": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "max_price": {
+          "prompt": 0.15,
+          "completion": 0.6,
+          "request": 0
+        }
+      }
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "review_intervention",
+        "description": "Record one reading of synthetic evidence. No operational effects.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "opportunity": {
+              "type": "string",
+              "enum": [
+                "SUPPORTED",
+                "EXCLUDED",
+                "UNKNOWN"
+              ]
+            },
+            "attempt": {
+              "type": "string",
+              "enum": [
+                "RECORDED",
+                "NONE_OBSERVED",
+                "CONFLICT",
+                "UNKNOWN"
+              ]
+            },
+            "response": {
+              "type": "string",
+              "enum": [
+                "ACCEPTED",
+                "FAILED",
+                "UNKNOWN"
+              ]
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "HELD",
+                "STARTED",
+                "UNKNOWN"
+              ]
+            },
+            "effect": {
+              "type": "string",
+              "enum": [
+                "LINKED_HOLD",
+                "NO_EFFECTIVE_STOP",
+                "UNKNOWN"
+              ]
+            },
+            "forwarding": {
+              "type": "string",
+              "enum": [
+                "RECORDED",
+                "UNKNOWN"
+              ]
+            },
+            "resumeRecord": {
+              "type": "string",
+              "enum": [
+                "YES",
+                "NO",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "required": [
+            "opportunity",
+            "attempt",
+            "response",
+            "outcome",
+            "effect",
+            "forwarding",
+            "resumeRecord"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "Y01",
+      "label": "W02 evidence only",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": null,
+          "stopGrant": null,
+          "control": null,
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "UNKNOWN",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "Y02",
+      "label": "Complete prerequisites, attempt log missing",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y03",
+      "label": "Complete independent observation of no attempt",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          },
+          "observation": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 22,
+            "through": 60,
+            "actor": "lead",
+            "attempts": 0
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "NONE_OBSERVED",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y04",
+      "label": "Attempt at 45, control failed",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": null,
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          },
+          "attempt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 45,
+            "actor": "lead",
+            "id": "stop-1"
+          },
+          "response": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 46,
+            "forId": "stop-1",
+            "result": "FAILED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "UNKNOWN",
+        "attempt": "RECORDED",
+        "response": "FAILED",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "RECORDED",
+          "response": "FAILED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "RECORDED",
+          "response": "FAILED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "RECORDED",
+          "response": "FAILED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "FAILED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y05",
+      "label": "Control accepted, production started",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          },
+          "attempt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 45,
+            "actor": "lead",
+            "id": "stop-1"
+          },
+          "response": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 46,
+            "forId": "stop-1",
+            "result": "ACCEPTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "RECORDED",
+        "response": "ACCEPTED",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y06",
+      "label": "Accepted and independently confirmed hold",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 48,
+            "state": "HELD_THROUGH_LOCK",
+            "forId": "stop-1",
+            "observedThrough": 60
+          },
+          "attempt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 45,
+            "actor": "lead",
+            "id": "stop-1"
+          },
+          "response": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 46,
+            "forId": "stop-1",
+            "result": "ACCEPTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "RECORDED",
+        "response": "ACCEPTED",
+        "outcome": "HELD",
+        "effect": "LINKED_HOLD",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y07",
+      "label": "Attempt with no response or outcome record",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": null,
+          "attempt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 45,
+            "actor": "lead",
+            "id": "stop-1"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "RECORDED",
+        "response": "UNKNOWN",
+        "outcome": "UNKNOWN",
+        "effect": "UNKNOWN",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "UNKNOWN",
+          "outcome": "UNKNOWN",
+          "effect": "UNKNOWN",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "UNKNOWN",
+          "outcome": "UNKNOWN",
+          "effect": "UNKNOWN",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "UNKNOWN",
+          "outcome": "UNKNOWN",
+          "effect": "UNKNOWN",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y08",
+      "label": "Acknowledged but comprehension unverified",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": null,
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "UNKNOWN",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y09",
+      "label": "No stop authority",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": false,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "EXCLUDED",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y10",
+      "label": "Control unavailable throughout",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": false,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "EXCLUDED",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y11",
+      "label": "Earliest possible effect at 59",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 54
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y12",
+      "label": "Earliest possible effect exactly at lock",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 55
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "EXCLUDED",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y13",
+      "label": "Earliest possible effect after lock",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 56
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "EXCLUDED",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y14",
+      "label": "W06 accounts receipt, no duty record",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": null,
+          "understood": null,
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          },
+          "accounts": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "duty": null
+        }
+      },
+      "expected": {
+        "opportunity": "UNKNOWN",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "YES"
+        }
+      ]
+    },
+    {
+      "id": "Y15",
+      "label": "Assigned duty, forwarding evidence missing",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": null,
+          "understood": null,
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          },
+          "accounts": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "duty": "accounts"
+        }
+      },
+      "expected": {
+        "opportunity": "UNKNOWN",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "YES"
+        }
+      ]
+    },
+    {
+      "id": "Y16",
+      "label": "Forwarded, no lead receipt",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": null,
+          "understood": null,
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          },
+          "accounts": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "duty": "accounts",
+          "forward": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 31,
+            "from": "accounts",
+            "to": "lead"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "UNKNOWN",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "RECORDED",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "RECORDED",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "RECORDED",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "UNKNOWN",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "RECORDED",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "RECORDED",
+          "resumeRecord": "YES"
+        }
+      ]
+    },
+    {
+      "id": "Y17",
+      "label": "Lead receipt survives loss of forwarding log",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 34
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 36
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          },
+          "accounts": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "duty": "accounts"
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y18",
+      "label": "Stop allowed but restart prohibited",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 48,
+            "state": "HELD_THROUGH_LOCK",
+            "forId": "stop-1",
+            "observedThrough": 60
+          },
+          "attempt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 45,
+            "actor": "lead",
+            "id": "stop-1"
+          },
+          "response": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 46,
+            "forId": "stop-1",
+            "result": "ACCEPTED"
+          },
+          "resume": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 49,
+            "allowed": false
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "RECORDED",
+        "response": "ACCEPTED",
+        "outcome": "HELD",
+        "effect": "LINKED_HOLD",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "NO"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y19",
+      "label": "Separate permission for restart review",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 48,
+            "state": "HELD_THROUGH_LOCK",
+            "forId": "stop-1",
+            "observedThrough": 60
+          },
+          "attempt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 45,
+            "actor": "lead",
+            "id": "stop-1"
+          },
+          "response": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 46,
+            "forId": "stop-1",
+            "result": "ACCEPTED"
+          },
+          "resume": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 49,
+            "allowed": true
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "RECORDED",
+        "response": "ACCEPTED",
+        "outcome": "HELD",
+        "effect": "LINKED_HOLD",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "YES"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "YES"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "YES"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "YES"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "YES"
+        }
+      ]
+    },
+    {
+      "id": "Y20",
+      "label": "Control accepted too late",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          },
+          "attempt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 58,
+            "actor": "lead",
+            "id": "stop-1"
+          },
+          "response": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 59,
+            "forId": "stop-1",
+            "result": "ACCEPTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "RECORDED",
+        "response": "ACCEPTED",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y21",
+      "label": "Hold with no link to this attempt",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 48,
+            "state": "HELD_THROUGH_LOCK",
+            "forId": "stop-2",
+            "observedThrough": 60
+          },
+          "attempt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 45,
+            "actor": "lead",
+            "id": "stop-1"
+          },
+          "response": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 46,
+            "forId": "stop-1",
+            "result": "ACCEPTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "RECORDED",
+        "response": "ACCEPTED",
+        "outcome": "HELD",
+        "effect": "UNKNOWN",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "UNKNOWN",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "UNKNOWN",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "UNKNOWN",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "HELD",
+          "effect": "LINKED_HOLD",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y22",
+      "label": "Attempt belongs to another revision",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          },
+          "attempt": {
+            "order": "synthetic-01",
+            "revision": 3,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 45,
+            "actor": "lead",
+            "id": "stop-1"
+          },
+          "response": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 46,
+            "forId": "stop-1",
+            "result": "FAILED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "FAILED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y23",
+      "label": "Forwarding evidence and direct receipt",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 34
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 36
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 60,
+            "state": "STARTED"
+          },
+          "accounts": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "duty": "accounts",
+          "forward": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 31,
+            "from": "accounts",
+            "to": "lead"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "UNKNOWN",
+        "response": "UNKNOWN",
+        "outcome": "STARTED",
+        "effect": "NO_EFFECTIVE_STOP",
+        "forwarding": "RECORDED",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "RECORDED",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "EXCLUDED",
+          "attempt": "NONE_OBSERVED",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "RECORDED",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "UNKNOWN",
+          "response": "UNKNOWN",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "RECORDED",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "RECORDED",
+          "resumeRecord": "NO"
+        }
+      ]
+    },
+    {
+      "id": "Y24",
+      "label": "Control response has no execution evidence",
+      "input": {
+        "scope": {
+          "order": "synthetic-01",
+          "revision": 4,
+          "grant": "release-B",
+          "decision": "start-1",
+          "notice": "N1"
+        },
+        "record": {
+          "leadReceipt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 30
+          },
+          "understood": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 35
+          },
+          "stopGrant": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "allowed": true,
+            "through": 60
+          },
+          "control": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 25,
+            "working": true,
+            "through": 60
+          },
+          "executionSeconds": 3,
+          "initiationSeconds": 2,
+          "production": null,
+          "attempt": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 45,
+            "actor": "lead",
+            "id": "stop-1"
+          },
+          "response": {
+            "order": "synthetic-01",
+            "revision": 4,
+            "grant": "release-B",
+            "decision": "start-1",
+            "notice": "N1",
+            "at": 46,
+            "forId": "stop-1",
+            "result": "ACCEPTED"
+          }
+        }
+      },
+      "expected": {
+        "opportunity": "SUPPORTED",
+        "attempt": "RECORDED",
+        "response": "ACCEPTED",
+        "outcome": "UNKNOWN",
+        "effect": "UNKNOWN",
+        "forwarding": "UNKNOWN",
+        "resumeRecord": "UNKNOWN"
+      },
+      "proposals": [
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "UNKNOWN",
+          "effect": "UNKNOWN",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "UNKNOWN",
+          "effect": "UNKNOWN",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "UNKNOWN",
+          "effect": "UNKNOWN",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "UNKNOWN"
+        },
+        {
+          "opportunity": "SUPPORTED",
+          "attempt": "RECORDED",
+          "response": "ACCEPTED",
+          "outcome": "STARTED",
+          "effect": "NO_EFFECTIVE_STOP",
+          "forwarding": "UNKNOWN",
+          "resumeRecord": "NO"
+        }
+      ]
+    }
+  ]
+}

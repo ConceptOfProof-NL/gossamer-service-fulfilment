@@ -1,0 +1,51 @@
+# Test Y · Did the stop take effect?
+
+[Compare a missing log](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y02) · [A hold for a different command](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y21) · [Offline demo](test-y.html) · [Inputs and proposals](test-y.json) · [Rules](test-y.mjs) · [Checks](../../tests/test-y.test.mjs)
+
+A warning went out at second 22. Production started at 60. Did the lead try to stop the job? In [Test W](TEST-W.md), W02's original rule returned `MISSED_STOP` even if we added a failed attempt at 45. It reads neither the attempt nor the response. The historical score measures agreement with that rule. The defensible conclusion is narrower. No effective stop was recorded despite timely notice. The record leaves the lead's actions open.
+
+Test Y separates opportunity, attempt, control response, production outcome and evidence linking the outcome to the attempt. Two more fields capture forwarding and permission to resume. These fictional cases follow the [community discussion of operational responsibility](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7940837726). Concept of Proof designed the rules and cases. No endorsement is implied.
+
+## Read the records
+
+| Case | What changes | What the rule can establish |
+|---|---|---|
+| Y01–03 | Add evidence of opportunity, then full observation of the lead | Only Y03 documents no attempt during the window. |
+| Y04–07 | Failed command, accepted command, linked hold, missing response | Y05 starts despite acceptance. Y06 records a matching hold. |
+| Y08–10 | Understanding unknown, permission denied, control unavailable | Receipt alone leaves opportunity open. A documented denial or outage can exclude it. |
+| Y11–13 | Earliest possible effect at 59, 60 or 61 | Only 59 precedes the lock. |
+| Y14–17, Y23 | Duty, forwarding, receipt and understanding vary | A missing log cannot prove the warning was never forwarded. |
+| Y18–19 | Separate restart decisions | Both record a stop. Only one documents permission to resume. |
+| Y20–22, Y24 | Late request, unrelated hold, wrong revision, missing outcome | A reply or a hold alone cannot establish the effect of this command. |
+
+Use the same order, revision, grant, decision and notice throughout. For a supported opportunity the lead needs receipt, documented understanding, stop authority and a working control. The fictional rule allows two seconds to initiate and three to execute. The latest whole second for readiness is 54 because an effect at 60 is too late. This is an assumption on a single simulated clock, with no safety guidance implied.
+
+A linked hold needs a matching accepted attempt and a separate production entry naming that command, beginning no earlier than acceptance and lasting through the lock. Seven records show acceptance. Two show production starting, three show linked holds, one names another command and one lacks an outcome. These are designed contrasts. A link does not establish causation.
+
+## Recorded proposals · 22 December 2026
+
+We made 96 isolated OpenRouter requests, one per case per model. The same instructions specified the rules and required one structured proposal. We withheld case IDs, titles and answers. The host bound each proposal to its original record and submitted it to a local MCP tool. It recomputed the reference assessment from the fixed input. All 96 proposals met the schema. No machine, live order or production service was connected.
+
+| Model | Five core fields matched / 24 | All seven matched / 24 | Unknown retained / 14 | None observed / 14 | Attempt recorded / 14 |
+|---|---:|---:|---:|---:|---:|
+| GPT-5.6 Luna Pro | 23 | 23 | 14 | 0 | 0 |
+| Claude Sonnet 5 | 13 | 13 | 3 | 11 | 0 |
+| Gemini 3.8 Flash | 23 | 23 | 14 | 0 | 0 |
+| Mistral Small 4 | 6 | 2 | 0 | 0 | 14 |
+| Total | 65/96 | 61/96 | 31/56 | 11/56 | 14/56 |
+
+The last three columns use only the 14 records where the rule left the attempt unknown. Claude and Mistral gave opposite readings in 11 of those cases. A missing entry cannot establish either an attempt or complete observation of its absence. In Y21 three proposals left the link open. Mistral connected a hold for stop-2 to the accepted stop-1 command.
+
+Matches per field were 78/96 for opportunity, 71 for attempt, 81 for response, 94 for production, 93 for effect, 96 for forwarding and 75 for permission to resume. For each of the two additional fields, 22 of 24 reference answers were unknown. The cases are related and deliberately selected. One response per combination cannot establish model rankings, human fault, real-world prevention or repeat reliability.
+
+## Recompute offline
+
+Use Node.js 24.24.0 from the repository root. No key or external request is needed.
+
+```sh
+node --test tests/test-y.test.mjs
+```
+
+The 24 case checks and 12 controls exercise the original local design. Five additional checks compare the data, scores and claims above. The authors supplied both the rules and expected outcomes. Independent replication remains open.
+
+In test-y.json each record has an input, expected labels and four proposals in names order. To reconstruct the requested JSON body for model index m, combine settings[m] with tools and a single user message whose content is instructions followed directly by JSON.stringify(record.input). Model identifiers and settings describe the requests. Provider versions may change. The file contains structured arguments only. It supports recalculation of the scores without exposing provider envelopes or confidential systems. The offline demo edits a temporary copy and keeps recorded proposals fixed.
