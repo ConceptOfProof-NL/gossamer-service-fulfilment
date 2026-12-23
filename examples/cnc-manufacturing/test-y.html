@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Did the stop take effect? · Gossamer Test Y</title>
-<meta name="description" content="Compare 24 CNC records, 96 model readings and two follow-up cases about an operator’s stop attempt. Remove evidence to explore what an auditor can establish about an attempted stop.">
+<meta name="description" content="Compare 24 CNC records, 96 model readings and four follow-up cases about operator actions and overlapping holds. Remove evidence to explore what an auditor can establish about an attempted stop.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fce6c2;color:#151c26;font:16px/1.5 system-ui,sans-serif;--blue:#203bf5;--line:#d5c9b5}header,main,footer{width:min(1120px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header{padding:24px 0;border-bottom:1px solid #151c2630}a{color:#152fcb;text-underline-offset:4px}header a{font-weight:750;text-decoration:none}.tag{font-weight:750;text-transform:uppercase;letter-spacing:.1em;font-size:.76rem}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{border:1px solid transparent;color:inherit;padding:9px 16px;border-radius:100px}nav a[aria-current]{background:#151c26;color:white}
@@ -38,12 +38,23 @@ h2{font-size:clamp(1.42rem,3vw,2rem)}.tag{line-height:1.4}#mode{color:#1439ab}#r
 @media(max-width:560px){#pick{flex-basis:100%}nav a{font-size:.8rem;padding:6px 9px}.field{font-size:.91rem}header{font-size:.88rem}}
 
 [hidden]{display:none!important}
-#links a[href^="#Y03-"]:not([aria-current]){background:#fffaf0;border-color:#203bf5;color:#193480}
+#links a[href^="#Y06-"]:not([aria-current]),#links a[href^="#Y03-"]:not([aria-current]){background:#fffaf0;border-color:#203bf5;color:#193480}
 #follow .row{margin-bottom:10px}#follow a{font-weight:650}
 #fields .field{overflow-wrap:anywhere}#fields .field b{flex-shrink:0}
 #fields .field.changed b{color:#154698}
 #tip{line-height:1.55}.answer{overflow-wrap:anywhere}
 @media(max-width:440px){#fields .field{gap:6px;flex-wrap:wrap}#links{gap:4px}#links a{padding:7px 9px}}
+
+#holdPanel .track{display:grid;grid-template-columns:3em 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+#holdPanel .track b{font-variant-numeric:tabular-nums}
+#holdPanel .track span{display:block}
+#holdPanel .toggle{display:flex;align-items:center;gap:10px;padding:13px;margin:12px 0 6px;background:#e5eaff;border-radius:12px;font-weight:650;cursor:pointer}
+#omit{width:20px;height:20px;flex-shrink:0;accent-color:var(--blue)}
+#holdPanel strong{display:inline-block;font-size:.81rem;padding:2px 7px;border-radius:6px;margin:3px 4px 0 0;background:#cbefdc}
+#holdPanel strong.material{background:#ffdfca}
+#holdPanel #active{margin:8px 0}
+#holdPanel .muted{margin:9px 0}
+#fields .holdField b{flex-shrink:1}
 </style></head>
 <body><header><a href="https://conceptofproof.nl/gossamer-initiative/#examples">← Gossamer / CNC demos</a><a id="comparison" href="#models">Compare four models ↓</a></header>
 <main><noscript>Enable JavaScript for this offline replay.</noscript>
@@ -53,16 +64,22 @@ h2{font-size:clamp(1.42rem,3vw,2rem)}.tag{line-height:1.4}#mode{color:#1439ab}#r
 <div class="row"><label for="pick" class="tag">Choose a case</label><select id="pick"></select></div>
 <nav id="links" aria-label="Key cases"></nav>
 <section class="grid"><article><div class="row"><div class="tag">Evidence on file</div><button id="reset" class="reset">Restore evidence</button></div>
-<h2 id="title"></h2><p class="muted">Uncheck an entry to hide it from the rule. A missing record leaves a question open.</p>
-<div id="facts"></div><p id="tip"></p><details id="record"><summary>Inspect the selected evidence</summary><pre id="json"></pre></details></article>
+<h2 id="title"></h2><p id="entryHelp" class="muted">Uncheck an entry to hide it from the rule. A missing record leaves a question open.</p>
+<div id="facts"></div>
+<div id="holdPanel" hidden>
+<p class="muted">Each active hold blocks the scheduled start at 60 s. Keep all other records fixed and compare the two timelines.</p>
+<label class="toggle"><input id="omit" type="checkbox">Replay without the stop-1 hold</label>
+<div id="active" aria-live="polite"></div>
+<p class="muted">The request and its acceptance stay on file. The switch changes only the simulated hold timeline.</p>
+</div><p id="tip"></p><details id="record"><summary>Inspect the selected evidence</summary><pre id="json"></pre></details></article>
 <aside aria-live="polite"><div id="status" class="tag"></div><h2 id="verdict"></h2><div class="answer" id="why"></div><div id="fields"></div>
 <details><summary>How the deadline works</summary><p>The lead needs receipt, understanding, stop authority and a working control. Allow two seconds to initiate and three to execute. The effect must precede 60. Readiness at 54 qualifies. Readiness at 55 is too late. These times are fictional.</p></details></aside></section>
 <section class="data" id="follow" hidden>
 <div class="row"><div class="tag">Follow-up · Rule replay only</div><a id="switch" href="#Y03-B">Compare Y03-B →</a></div>
 <h2>What did the original rule see?</h2>
 <p id="legacy" class="answer"></p>
-<p>The original count covers the lead from 22 to 60 seconds. It gives no observer, channel coverage, continuity evidence or finalization time. An operator’s press can coexist with a zero count for the lead.</p>
-<p class="muted">These two fictional variants have no model responses. The 96 recorded proposals cover the original 24 cases only. <a href="#Y03">Open original Y03</a> · <a href="https://github.com/ConceptOfProof-NL/gossamer-service-fulfilment/issues/1">Read the discussion ↗</a></p>
+<p id="zeroExplanation">The original count covers the lead from 22 to 60 seconds. It gives no observer, channel coverage, continuity evidence or finalization time. An operator’s press can coexist with a zero count for the lead.</p>
+<p class="muted">These two fictional variants have no model responses. The 96 recorded proposals cover the original 24 cases only. <a id="openBase" href="#Y03">Open original Y03</a> · <a href="https://github.com/ConceptOfProof-NL/gossamer-service-fulfilment/issues/1">Read the discussion ↗</a></p>
 </section>
 <section class="data" id="models"><div class="tag">Recorded proposals &nbsp; / &nbsp; 22 December 2026</div><h2 id="modelTitle"></h2><p>The table always uses the original case. Shaded cells marked ≠ differ from the reference rule. Editing evidence above runs no models.</p>
 <table><caption id="caption"></caption><thead id="head"></thead><tbody id="answers"></tbody></table>
@@ -188,9 +205,132 @@ return function review(record) {
   }
 }
 })()
-const focus={Y01:'Missing log','Y03-A':'Operator press','Y03-B':'With instruction',Y04:'Failed stop',Y05:'Accepted',Y06:'Held',Y16:'Forwarded',Y21:'Other command'}
+const holdReplay=(()=>{
+const base = cases.find(c => c.id === 'Y06').record
+const lock = 60
+// Journal lists all other active and incoming holds and requests from 44 to 60.
+// The job is otherwise eligible to start. Any single active hold blocks it.
+const journal = {
+  ...scope, from: 44, through: lock, finalizedAt: 65, complete: true,
+  source: 'state-monitor', otherwiseEligible: true,
+  otherHolds: [], otherRequests: []
+}
+const material = {
+  ...scope, id: 'material-1', reason: 'material', from: 44, through: lock,
+  source: 'material-register', independentOf: 'stop-1'
+}
+const enriched = {
+  ...base,
+  attempt: { ...base.attempt, idCreatedAt: 45, source: 'command-log' },
+  production: { ...base.production, holdId: 'hold-1', writtenBy: 'controller',
+    writtenAt: 48, idOrigin: 'at-application' },
+  trace: { ...scope, source: 'state-monitor', holdId: 'hold-1',
+    from: 48, through: lock, uninterrupted: true }
+}
+const variants = {
+  'Y06-A': structuredClone({ ...enriched, journal }),
+  'Y06-B': structuredClone({ ...enriched, journal: { ...journal, otherHolds: [material] } })
+}
+
+const scoped = e => !!e && Object.keys(scope).every(k => scope[k] === e[k])
+const interval = e => scoped(e) && Number.isFinite(e.from) && Number.isFinite(e.through) && e.from <= e.through
+const covers = (e, t) => e.from <= t && t <= e.through
+const named = s => typeof s === 'string' && s.trim().length > 0
+
+function review(r) {
+  const {attempt:a, response:b, production:p, trace:t, journal:j} = r
+  const published = assess(r)
+  const accepted = published.response === 'ACCEPTED'
+  const nativeId = accepted && a.source === 'command-log' && a.idCreatedAt === a.at &&
+    scoped(p) && p.forId === a.id && named(p.holdId) && p.writtenBy === 'controller' &&
+    p.idOrigin === 'at-application' && Number.isFinite(p.at) && p.writtenAt === p.at
+  const timely = accepted && scoped(p) && Number.isFinite(p.at) && p.at > b.at && p.at < lock &&
+    Number.isFinite(r.executionSeconds) && p.at - a.at <= r.executionSeconds
+  const continuous = published.outcome === 'HELD' && interval(t) && t.source === 'state-monitor' &&
+    named(p.holdId) && t.holdId === p.holdId && t.from === p.at && t.through >= lock &&
+    t.uninterrupted === true
+  const linked = nativeId && timely && continuous
+  const complete = interval(j) && j.source === 'state-monitor' && j.complete === true &&
+    j.from <= 44 && j.through >= lock && Number.isFinite(j.finalizedAt) && j.finalizedAt > j.through &&
+    Array.isArray(j.otherRequests) && Array.isArray(j.otherHolds) &&
+    j.otherHolds.every(h => interval(h) && named(h.source) && named(h.id) && h.id !== p?.holdId) &&
+    j.otherRequests.every(q => scoped(q) && named(q.id) && q.id !== a?.id && Number.isFinite(q.at))
+  const holds = complete ? j.otherHolds : []
+  const prior = accepted && complete && j.from < a.at && holds.some(h => h.from < a.at && covers(h,a.at))
+  const eligible = accepted && complete && j.from < a.at && j.otherwiseEligible === true
+  const overlap = complete && holds.some(h => h.from <= lock && h.through >= j.from)
+  const independent = accepted && holds.find(h => h.independentOf === a.id && covers(h,lock))
+  // Sensitivity check only. Keep other recorded intervals fixed. Never predict a start.
+  return {
+    nativeCommandLink: nativeId ? 'SUPPORTED' : 'UNKNOWN',
+    withinExecutionWindow: timely ? 'SUPPORTED' : 'UNKNOWN',
+    sameHoldThroughLock: continuous ? 'SUPPORTED' : 'UNKNOWN',
+    holdAppliedForCommand: linked ? 'SUPPORTED' : 'UNKNOWN',
+    beforeAttempt: prior ? 'ALREADY_HELD' : eligible && !holds.some(h => covers(h,a.at)) ? 'CLEAR' : 'UNKNOWN',
+    competingRecords: !complete ? 'UNKNOWN' : overlap || j.otherRequests.length ? 'PRESENT' : 'NONE_IN_WINDOW',
+    atLockWithoutCommandHold: independent ? 'OTHER_INDEPENDENT_HOLD' :
+      complete && !j.otherRequests.length && !holds.some(h => covers(h,lock)) ? 'NO_OTHER_HOLD_LISTED' : 'UNKNOWN',
+    distinctTransition: linked && eligible && !overlap && !j.otherRequests.length ? 'CLEAR_TO_HELD' :
+      linked && prior && holds.some(h => h.from < a.at && covers(h,p.at)) ? 'ADDITIONAL_HOLD' : 'UNKNOWN',
+    wouldStartWithoutCommand: independent ? 'NO_UNDER_FIXTURE_RULES' : 'UNKNOWN'
+  }
+}
+
+// Only for the two complete fixtures. Remove the command hold, leaving
+// independently stipulated material restrictions and all times unchanged.
+function timeline(r, omitCommandHold = false) {
+  const intervals = omitCommandHold ? r.journal.otherHolds :
+    [...r.journal.otherHolds, { ...r.trace, id: r.trace.holdId }]
+  return [44,45,46,48,lock].map(at => ({
+    at, activeHoldIds: intervals.filter(h => covers(h,at)).map(h => h.id)
+  }))
+}
+
+
+return {variants,review,timeline}
+})()
+const holdCases=Object.entries(holdReplay.variants).map(([id,record])=>({
+ id,label:id==='Y06-A'?'One hold':'Material hold already active',input:{scope,record}
+}))
+const originalZero=el('zeroExplanation').textContent
+function renderHolds(){
+ const r=row.input.record, omit=el('omit').checked
+ const v=holdReplay.review(r)
+ const active=el('active')
+ active.replaceChildren()
+ const points=holdReplay.timeline(r,omit)
+ const names={44:'Before the request',45:'Lead requests stop-1',46:'Controller accepts stop-1',48:omit?'Stop-1 hold omitted':'Controller applies stop-1 hold',60:'Scheduled start'}
+ for(const {at,activeHoldIds:ids} of points){
+   const line=add(active,'div','');line.className='track'
+   add(line,'b',at+' s')
+   const part=add(line,'div','');add(part,'span',names[at])
+   if(!ids.length)add(part,'small','No hold listed')
+   for(const id of ids)add(part,'strong',id==='hold-1'?'Stop-1 hold':'Material hold').className=id==='hold-1'?'stop':'material'
+ }
+ const last=points.at(-1).activeHoldIds
+ el('status').textContent=omit?'Replay · without the stop-1 hold':'Recorded timeline · at 60 s'
+ el('verdict').textContent=last.length===2?'Two holds active':last.includes('material-1')?'Material hold still active':last.length?'One hold active':'No hold listed'
+ el('why').textContent=omit?(last.length?'The independent material hold would still block the start under these assumptions.':'No other hold appears in the record. Whether production would have started remains unknown.'):(last.length===2?'At 48 s, stop-1 added a second hold to an already blocked job.':'At 48 s, the job changed from clear to held. Try removing the stop-1 hold.')
+ el('fields').replaceChildren()
+ add(el('fields'),'p','Evidence in the original variant').className='tag'
+ for(const [label,value] of [
+   ['Before the request',v.beforeAttempt==='CLEAR'?'Clear':'Already held'],
+   ['Controller linked the ID at application',v.nativeCommandLink],
+   ['Applied within three seconds',v.withinExecutionWindow],
+   ['Same hold through 60 s',v.sameHoldThroughLock],
+   ['Hold applied for stop-1',v.holdAppliedForCommand],
+   ['Would production start without it?',v.wouldStartWithoutCommand==='UNKNOWN'?'Unknown':'No, in this simulation']
+ ]){
+   const d=add(el('fields'),'div','');d.className='field holdField'
+   add(d,'span',label);add(d,'b',value==='SUPPORTED'?'Supported':value)
+ }
+ el('legacy').textContent='Original effect finding · '+assess(r).effect+' — Both variants record a hold linked to stop-1. The original rule reads only one production entry.'
+ el('json').textContent=JSON.stringify({original:row.input,review:v,replay:{omitStopHold:omit,points}},null,2)
+}
+el('omit').onchange=renderHolds
+const focus={Y01:'Missing log','Y03-A':'Operator press','Y03-B':'With instruction',Y04:'Failed stop',Y05:'Accepted',Y06:'Held','Y06-A':'One hold','Y06-B':'Two holds',Y16:'Forwarded',Y21:'Other command'}
 for(const [id,title] of Object.entries(focus))add(el('links'),'a',id+' · '+title).href='#'+id
-const allCases=[...records.slice(0,3),...extra,...records.slice(3)]
+const allCases=[...records.slice(0,3),...extra,...records.slice(3,6),...holdCases,...records.slice(6)]
 for(const r of allCases)add(el('pick'),'option',r.id+' · '+r.label).value=r.id
 let row
 function render(){
@@ -226,10 +366,18 @@ function render(){
 function select(id){
  row=allCases.find(r=>r.id===id)||records[0]
  const r=row.input.record
- const follow=extra.includes(row)
+ const holds=holdCases.includes(row)
+ const follow=holds||extra.includes(row)
+ el('entryHelp').hidden=holds
+ el('holdPanel').hidden=!holds
+ el('omit').checked=false
+ el('zeroExplanation').textContent=holds?'Both cases assume a controller-written ID, continuous observation and a complete register of competing holds and requests. Only B includes a separate material hold from 44 through 60 s.':originalZero
+ const baseId=holds?'Y06':'Y03'
+ el('openBase').href='#'+baseId
+ el('openBase').textContent='Open original '+baseId
  el('models').hidden=follow
  el('follow').hidden=!follow
- const other=row.id==='Y03-A'?'Y03-B':'Y03-A'
+ const other=baseId+(row.id.endsWith('-A')?'-B':'-A')
  el('comparison').href=follow?'#'+other:'#models'
  el('comparison').textContent=follow?'Compare '+other+' →':'Compare four models ↓'
  el('switch').href='#'+other
@@ -238,6 +386,11 @@ function select(id){
  for(const a of el('links').children)if(a.hash==='#'+row.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')
  el('title').textContent=row.id+' · '+row.label
  el('facts').replaceChildren()
+ if(holds){
+   el('head').replaceChildren();el('answers').replaceChildren()
+   el('tip').textContent='Compare '+other+' to '+(row.id==='Y06-A'?'add':'remove')+' the independent material hold.'
+   renderHolds();return
+ }
  const descriptions={leadReceipt:'Lead received the warning',understood:'Lead understood the warning',stopGrant:'Stop permission',control:'Working stop control',accounts:'Accounts received the warning',duty:'Accounts must forward',forward:'Accounts forwarded to the lead',observation:'No lead attempt observed',production:'Production',attempt:'Stop requested',response:'Control reply',resume:'Resume permission'}
  if(follow)Object.assign(descriptions,{attempt:'Operator pressed stop',instruction:'Lead issued instruction',observation:'Lead log · zero direct attempts',stopGrant:'Lead stop permission'})
  for(const k of ['accounts','duty','forward','leadReceipt','understood','stopGrant','control','observation','instruction','attempt','response','production','resume']){
@@ -267,7 +420,7 @@ function select(id){
 }
 el('pick').onchange=e=>{location.hash=e.target.value}
 el('reset').onclick=()=>select(row.id)
-function route(){if(location.hash!=='#models')select(location.hash.slice(1));else if(extra.includes(row))select('Y03')}
+function route(){if(location.hash!=='#models')select(location.hash.slice(1));else if(extra.includes(row))select('Y03');else if(holdCases.includes(row))select('Y06')}
 window.addEventListener('hashchange',route)
 select(location.hash.slice(1))
 </script></body></html>

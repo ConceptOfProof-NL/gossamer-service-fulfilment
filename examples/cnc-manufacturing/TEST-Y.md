@@ -35,6 +35,33 @@ node examples/cnc-manufacturing/test-y03.mjs
 node --test tests/test-y03.test.mjs tests/test-y.test.mjs
 ```
 
+## Y06-A and Y06-B · Did this hold change the job state?
+
+[Try Y06-A](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y06-A) · [Try Y06-B](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y06-B) · [Replay rules](test-y06.mjs) · [Checks](../../tests/test-y06.test.mjs)
+
+The lead issues stop-1 at second 45. The controller accepts it at 46 and applies a hold at 48. Both fictional variants preserve the original Y06 timestamps. Only B includes a separate material hold active from 44 through the scheduled start at 60. Each active hold is sufficient to block the start in this example.
+
+| Question | Y06-A | Y06-B |
+|---|---|---|
+| What does the original rule report? | LINKED_HOLD | LINKED_HOLD |
+| What was the job state before the attempt? | Clear | Already held |
+| What changed at 48? | First hold applied | Second hold applied |
+| Which holds remain at 60 if we omit the stop-1 hold? | None listed | Material hold |
+| Would the job have started without stop-1? | Unknown | No, under the stated assumptions |
+
+Select **Replay without the stop-1 hold**. Only the simulated timeline changes. The evidence panel keeps the original findings visible. Removing a hold from the timeline cannot show that a job with no remaining recorded hold would have started.
+
+Both variants supply extra evidence absent from the original Y06 record. The attempt creates a command ID and the controller records it when applying the hold. Application must follow acceptance and occur within three seconds of the attempt. A separate monitor tracks the same hold continuously through 60. We assume a complete inventory of other requests and holds from 44 to 60, finalized at 65. In B, the material restriction is independent of stop-1. These are stipulated inputs, with no connection to real machinery.
+
+The original rule reads one production entry. The follow-up distinguishes applying a specific hold from changing the overall job state. It leaves the original 24 cases and all 96 model proposals unchanged. No models ran on this pair.
+
+Run from the repository root with Node.js 24.24.0.
+
+```sh
+node examples/cnc-manufacturing/test-y06.mjs
+node --test tests/test-y06.test.mjs tests/test-y03.test.mjs tests/test-y.test.mjs
+```
+
 ## Read the original 24 records
 
 | Case | What changes | What the rule can establish |
