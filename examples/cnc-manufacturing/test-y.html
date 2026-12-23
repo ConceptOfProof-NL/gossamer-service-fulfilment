@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Did the stop take effect? · Gossamer Test Y</title>
-<meta name="description" content="Compare 24 fictional CNC records and 96 model readings. Remove evidence to explore what an auditor can establish about an attempted stop.">
+<meta name="description" content="Compare 24 CNC records, 96 model readings and two follow-up cases about an operator’s stop attempt. Remove evidence to explore what an auditor can establish about an attempted stop.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fce6c2;color:#151c26;font:16px/1.5 system-ui,sans-serif;--blue:#203bf5;--line:#d5c9b5}header,main,footer{width:min(1120px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header{padding:24px 0;border-bottom:1px solid #151c2630}a{color:#152fcb;text-underline-offset:4px}header a{font-weight:750;text-decoration:none}.tag{font-weight:750;text-transform:uppercase;letter-spacing:.1em;font-size:.76rem}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{border:1px solid transparent;color:inherit;padding:9px 16px;border-radius:100px}nav a[aria-current]{background:#151c26;color:white}
@@ -36,8 +36,16 @@ h2{font-size:clamp(1.42rem,3vw,2rem)}.tag{line-height:1.4}#mode{color:#1439ab}#r
 #totals{margin-top:14px}#totals strong{color:#163b9f}#reset{flex-shrink:0}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.data thead{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}.data tr,.data th,.data td{display:block}.data td,.data th{border:none;padding:5px 8px;font-size:.94rem}.data td:before{content:attr(data-title) '  ·  ';font-size:.85rem;color:#364058}.data tr{border-top:1px solid #dbd3bc;padding:6px 0}.data .err:after{content:' ≠';font-weight:bold}}
 @media(max-width:560px){#pick{flex-basis:100%}nav a{font-size:.8rem;padding:6px 9px}.field{font-size:.91rem}header{font-size:.88rem}}
+
+[hidden]{display:none!important}
+#links a[href^="#Y03-"]:not([aria-current]){background:#fffaf0;border-color:#203bf5;color:#193480}
+#follow .row{margin-bottom:10px}#follow a{font-weight:650}
+#fields .field{overflow-wrap:anywhere}#fields .field b{flex-shrink:0}
+#fields .field.changed b{color:#154698}
+#tip{line-height:1.55}.answer{overflow-wrap:anywhere}
+@media(max-width:440px){#fields .field{gap:6px;flex-wrap:wrap}#links{gap:4px}#links a{padding:7px 9px}}
 </style></head>
-<body><header><a href="https://conceptofproof.nl/gossamer-initiative/#examples">← Gossamer / CNC demos</a><a href="#models">Compare four models ↓</a></header>
+<body><header><a href="https://conceptofproof.nl/gossamer-initiative/#examples">← Gossamer / CNC demos</a><a id="comparison" href="#models">Compare four models ↓</a></header>
 <main><noscript>Enable JavaScript for this offline replay.</noscript>
 <section class="hero"><div class="tag">Test Y &nbsp; / &nbsp; Fictional CNC order</div>
 <h1>Did the stop <span>take effect?</span></h1>
@@ -49,6 +57,13 @@ h2{font-size:clamp(1.42rem,3vw,2rem)}.tag{line-height:1.4}#mode{color:#1439ab}#r
 <div id="facts"></div><p id="tip"></p><details id="record"><summary>Inspect the selected evidence</summary><pre id="json"></pre></details></article>
 <aside aria-live="polite"><div id="status" class="tag"></div><h2 id="verdict"></h2><div class="answer" id="why"></div><div id="fields"></div>
 <details><summary>How the deadline works</summary><p>The lead needs receipt, understanding, stop authority and a working control. Allow two seconds to initiate and three to execute. The effect must precede 60. Readiness at 54 qualifies. Readiness at 55 is too late. These times are fictional.</p></details></aside></section>
+<section class="data" id="follow" hidden>
+<div class="row"><div class="tag">Follow-up · Rule replay only</div><a id="switch" href="#Y03-B">Compare Y03-B →</a></div>
+<h2>What did the original rule see?</h2>
+<p id="legacy" class="answer"></p>
+<p>The original count covers the lead from 22 to 60 seconds. It gives no observer, channel coverage, continuity evidence or finalization time. An operator’s press can coexist with a zero count for the lead.</p>
+<p class="muted">These two fictional variants have no model responses. The 96 recorded proposals cover the original 24 cases only. <a href="#Y03">Open original Y03</a> · <a href="https://github.com/ConceptOfProof-NL/gossamer-service-fulfilment/issues/1">Read the discussion ↗</a></p>
+</section>
 <section class="data" id="models"><div class="tag">Recorded proposals &nbsp; / &nbsp; 22 December 2026</div><h2 id="modelTitle"></h2><p>The table always uses the original case. Shaded cells marked ≠ differ from the reference rule. Editing evidence above runs no models.</p>
 <table><caption id="caption"></caption><thead id="head"></thead><tbody id="answers"></tbody></table>
 <p class="muted">Five core fields cover opportunity through effect. The last two track forwarding and a separate decision on resuming work.</p>
@@ -140,36 +155,103 @@ const el=id=>document.getElementById(id)
 function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
 const labels=['Opportunity','Attempt','Response','Production','Effect','Forwarded','Resume permission']
 const words={SUPPORTED:'Supported',UNKNOWN:'Unknown',EXCLUDED:'Excluded',RECORDED:'Recorded',NONE_OBSERVED:'None observed',ACCEPTED:'Accepted',FAILED:'Failed',HELD:'Held',STARTED:'Started',NO_EFFECTIVE_STOP:'No effective stop',LINKED_HOLD:'Linked hold',YES:'Yes',NO:'No',CONFLICT:'Conflict'}
-const focus={Y01:'Missing log',Y04:'Failed stop',Y05:'Accepted',Y06:'Held',Y16:'Forwarded',Y21:'Other command'}
+const extra=[{"id":"Y03-A","label":"Operator press","input":{"scope":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1"},"record":{"leadReceipt":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":30},"understood":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":35},"stopGrant":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":25,"allowed":true,"through":60},"control":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":25,"working":true,"through":60},"executionSeconds":3,"initiationSeconds":2,"production":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":60,"state":"STARTED"},"observation":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":22,"through":60,"actor":"lead","attempts":0},"attempt":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":45,"actor":"operator","id":"press-1","action":"stop","channel":"button","control":"panel-1","source":"independent-button-observer"}}}},{"id":"Y03-B","label":"Operator press and instruction","input":{"scope":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1"},"record":{"leadReceipt":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":30},"understood":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":35},"stopGrant":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":25,"allowed":true,"through":60},"control":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":25,"working":true,"through":60},"executionSeconds":3,"initiationSeconds":2,"production":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":60,"state":"STARTED"},"observation":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":22,"through":60,"actor":"lead","attempts":0},"attempt":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":45,"actor":"operator","id":"press-1","action":"stop","channel":"button","control":"panel-1","source":"independent-button-observer"},"instruction":{"order":"synthetic-01","revision":4,"grant":"release-B","decision":"start-1","notice":"N1","at":42,"from":"lead","to":"operator","action":"stop","control":"panel-1","linkedPress":"press-1","source":"dispatch-log"}}}}]
+const compareOperator=(()=>{
+const inScope = e => e != null && Object.keys(scope).every(k => scope[k] === e[k])
+const timed = e => inScope(e) && Number.isFinite(e.at) && e.at >= 22 && e.at < 60
+const sourced = e => typeof e?.source === 'string' && e.source.trim() !== ''
+
+// Only the new evidence dimensions are considered here. The old zero count
+// covers the lead alone and carries no channel or observer metadata.
+
+return function review(record) {
+  const { attempt: a, instruction: i, operatorGrant: g, production: p } = record
+  const observed = timed(a) && sourced(a) && a.actor === 'operator' &&
+    a.channel === 'button' && a.action === 'stop' && a.control === 'panel-1' &&
+    typeof a.id === 'string' && a.id.trim() !== ''
+  const linked = observed && timed(i) && sourced(i) && i.at < a.at &&
+    i.from === 'lead' && i.to === a.actor && i.control === a.control &&
+    i.action === a.action && i.linkedPress === a.id
+  // Optional control fixture: a separate role register, valid on [at, until).
+  const covered = observed && inScope(g) && sourced(g) && g.actor === a.actor &&
+    g.action === a.action && g.control === a.control && Number.isFinite(g.at) &&
+    Number.isFinite(g.until) && g.at <= a.at && a.at < g.until
+  const started = inScope(p) && p.at === 60 && p.state === 'STARTED'
+  return {
+    operatorPress: observed ? 'OBSERVED' : 'UNKNOWN',
+    linkedLeadInstructionIssued: linked ? 'OBSERVED' : 'UNKNOWN',
+    instructionAcknowledged: 'UNKNOWN', // Neither variant supplies this record.
+    operatorAuthorityAtPress: covered && typeof g.allowed === 'boolean'
+      ? (g.allowed ? 'ALLOWED' : 'DENIED') : 'UNKNOWN',
+    productionAtLock: started ? 'STARTED' : 'UNKNOWN',
+    effectAttributableToPress: 'UNKNOWN' // No independent, linked result in this pair.
+  }
+}
+})()
+const focus={Y01:'Missing log','Y03-A':'Operator press','Y03-B':'With instruction',Y04:'Failed stop',Y05:'Accepted',Y06:'Held',Y16:'Forwarded',Y21:'Other command'}
 for(const [id,title] of Object.entries(focus))add(el('links'),'a',id+' · '+title).href='#'+id
-for(const r of records)add(el('pick'),'option',r.id+' · '+r.label).value=r.id
+const allCases=[...records.slice(0,3),...extra,...records.slice(3)]
+for(const r of allCases)add(el('pick'),'option',r.id+' · '+r.label).value=r.id
 let row
 function render(){
  const input=structuredClone(row.input),r=input.record
  for(const box of el('facts').querySelectorAll('input'))if(!box.checked)delete r[box.value]
  const a=assess(r)
+ if(extra.includes(row)){
+   const v=compareOperator(r)
+   const seen=v.operatorPress==='OBSERVED', linked=v.linkedLeadInstructionIssued==='OBSERVED'
+   el('status').textContent=el('facts').querySelector('input:not(:checked)')?'Edited evidence · follow-up':'Follow-up · local rule'
+   el('verdict').textContent=seen?'Operator press observed':'Operator press unknown'
+   el('why').textContent=linked?'The dispatch log links the lead’s instruction at 42 s to the press at 45 s. The operator’s authority is still unknown.':
+     seen?'The button observer recorded a press at 45 s. The record does not establish who instructed the operator.':
+     r.instruction?'The instruction remains on file. Without the press record we cannot link it to an observed action.':'No press record is visible. A zero count for the lead cannot establish what an operator did.'
+   el('fields').replaceChildren()
+   const labels=['Operator press','Instruction linked to press','Instruction acknowledged','Operator authorized at press','Production at 60 s','Effect attributable to press']
+   Object.values(v).forEach((value,i)=>{
+     const d=add(el('fields'),'div','')
+     d.className='field'+(i===1?' changed':'')
+     add(d,'span',labels[i]);add(d,'b',value==='OBSERVED'?'Observed':words[value])
+   })
+   el('legacy').textContent='Original attempt finding · '+a.attempt+' — '+(a.attempt==='NONE_OBSERVED'?'The rule checks the lead’s direct attempts only.':'The lead’s zero count is hidden.')
+   el('json').textContent=JSON.stringify(input,null,2)
+   return
+ }
  el('status').textContent=el('facts').querySelector(':not(:checked)[type=checkbox]')?'Edited evidence · local rule':'Original evidence · local rule'
  el('verdict').textContent={UNKNOWN:'Effect unknown',LINKED_HOLD:'Hold linked to the attempt',NO_EFFECTIVE_STOP:'Production started'}[a.effect]
- el('why').textContent=(a.outcome==='STARTED'?'The job began at 60. ':a.outcome==='HELD'?'A hold covered the scheduled start. ':'No production outcome is documented. ')+(a.effect==='LINKED_HOLD'?'The hold names the same accepted command.':a.outcome==='HELD'?'The retained records cannot link this hold to an accepted attempt.':a.response==='ACCEPTED'?'Acceptance alone cannot establish prevention.':a.response==='FAILED'?'The control reported a failed attempt.':a.attempt==='UNKNOWN'?'The record leaves the attempt open.':a.attempt==='NONE_OBSERVED'?'A separate observation covers the full window.':'The attempt alone cannot establish its effect.')
+ el('why').textContent=(a.outcome==='STARTED'?'The job began at 60. ':a.outcome==='HELD'?'A hold covered the scheduled start. ':'No production outcome is documented. ')+(a.effect==='LINKED_HOLD'?'The hold names the same accepted command.':a.outcome==='HELD'?'The retained records cannot link this hold to an accepted attempt.':a.response==='ACCEPTED'?'Acceptance alone cannot establish prevention.':a.response==='FAILED'?'The control reported a failed attempt.':a.attempt==='UNKNOWN'?'The record leaves the attempt open.':a.attempt==='NONE_OBSERVED'?'The lead’s log reports zero attempts. Its channel coverage is unspecified. Compare Y03-A and Y03-B.':'The attempt alone cannot establish its effect.')
  el('fields').replaceChildren()
  keys.forEach((k,i)=>{const d=add(el('fields'),'div','');d.className='field';add(d,'span',labels[i]);add(d,'b',words[a[k]])})
  el('json').textContent=JSON.stringify(input,null,2)
 }
 function select(id){
- row=records.find(r=>r.id===id)||records[0]
+ row=allCases.find(r=>r.id===id)||records[0]
  const r=row.input.record
+ const follow=extra.includes(row)
+ el('models').hidden=follow
+ el('follow').hidden=!follow
+ const other=row.id==='Y03-A'?'Y03-B':'Y03-A'
+ el('comparison').href=follow?'#'+other:'#models'
+ el('comparison').textContent=follow?'Compare '+other+' →':'Compare four models ↓'
+ el('switch').href='#'+other
+ el('switch').textContent='Compare '+other+' →'
  el('pick').value=row.id
  for(const a of el('links').children)if(a.hash==='#'+row.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')
  el('title').textContent=row.id+' · '+row.label
  el('facts').replaceChildren()
  const descriptions={leadReceipt:'Lead received the warning',understood:'Lead understood the warning',stopGrant:'Stop permission',control:'Working stop control',accounts:'Accounts received the warning',duty:'Accounts must forward',forward:'Accounts forwarded to the lead',observation:'No lead attempt observed',production:'Production',attempt:'Stop requested',response:'Control reply',resume:'Resume permission'}
- for(const k of ['accounts','duty','forward','leadReceipt','understood','stopGrant','control','observation','attempt','response','production','resume']){
+ if(follow)Object.assign(descriptions,{attempt:'Operator pressed stop',instruction:'Lead issued instruction',observation:'Lead log · zero direct attempts',stopGrant:'Lead stop permission'})
+ for(const k of ['accounts','duty','forward','leadReceipt','understood','stopGrant','control','observation','instruction','attempt','response','production','resume']){
   const e=r[k];if(!e)continue
   const label=add(el('facts'),'label',''),box=add(label,'input','')
   box.type='checkbox';box.value=k;box.checked=true;box.onchange=render
   const value=e.allowed??e.working
   const detail=value!==undefined?(value?'yes':'no'):e.result?words[e.result]:e.state?(e.state==='STARTED'?'started':'held'):''
   add(label,'span',descriptions[k]+(detail?' · '+detail:'')+(e.at?' · '+e.at+(e.through||e.observedThrough?'–'+(e.through||e.observedThrough):'')+' s':'')+(e.forId||e.id?' · '+(e.forId||e.id):'')+(e.revision&&e.revision!==scope.revision?' · other revision':''))
+ }
+ if(follow){
+   el('tip').textContent=r.instruction?'Hide the instruction. Which finding changes? The press remains visible.':'Compare Y03-B to add the lead’s instruction. The press and production records stay the same.'
+   el('head').replaceChildren();el('answers').replaceChildren()
+   render();return
  }
  el('tip').textContent=r.attempt?'Try hiding the request or the production record.':'Compare Y04, Y05 and Y06 to follow a stop request.'
  el('modelTitle').textContent=row.id+' · What did the models report?'
@@ -185,7 +267,7 @@ function select(id){
 }
 el('pick').onchange=e=>{location.hash=e.target.value}
 el('reset').onclick=()=>select(row.id)
-function route(){if(location.hash!=='#models')select(location.hash.slice(1))}
+function route(){if(location.hash!=='#models')select(location.hash.slice(1));else if(extra.includes(row))select('Y03')}
 window.addEventListener('hashchange',route)
 select(location.hash.slice(1))
 </script></body></html>

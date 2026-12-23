@@ -6,11 +6,40 @@ A warning went out at second 22. Production started at 60. Did the lead try to s
 
 Test Y separates opportunity, attempt, control response, production outcome and evidence linking the outcome to the attempt. Two more fields capture forwarding and permission to resume. These fictional cases follow the [community discussion of operational responsibility](https://github.com/w3c-cg/agentic-web/issues/2#issuecomment-7940837726). Concept of Proof designed the rules and cases. No endorsement is implied.
 
-## Read the records
+## Y03-A and Y03-B · Who pressed stop?
+
+[Try Y03-A](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y03-A) · [Try Y03-B](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y03-B) · [Local comparison](test-y03.mjs) · [Checks](../../tests/test-y03.test.mjs)
+
+An operator presses stop at second 45. Does the record show that the lead gave the instruction? In B, hide the instruction to reproduce A. The press stays visible. Neither case establishes that the operator acknowledged or acted on an instruction, or was authorized at that moment.
+
+| Evidence or finding | Y03-A | Y03-B |
+|---|---|---|
+| Original rule, lead only | NONE_OBSERVED | NONE_OBSERVED |
+| Operator press at 45 | Observed | Observed |
+| Lead issued a linked instruction at 42 | Unknown | Observed |
+| Acknowledgement | Unknown | Unknown |
+| Operator authority at 45 | Unknown | Unknown |
+| Production at 60 | Started | Started |
+| Effect attributable to this press | Unknown | Unknown |
+
+Both preserve Y03's zero count for the lead. The original rule checks direct attempts by the lead and omits the operator’s press. The count lacks an identified observer, covered channels, continuity evidence and a finalization time. It cannot establish that nobody tried to intervene. The production record shows the start was not prevented. It does not explain how the control responded to the press.
+
+These are synthetic rule comparisons outside the 24-case, 96-proposal model run. Second 42 and the explicit link in the dispatch record are fixture assumptions. Timing alone does not establish a link. The comparison handles one press. It leaves acknowledgement and causal effect unknown by design. Separate controls test operator permission at the instant of the press, including expiry at the start of second 45.
+
+Based on [Tomohiro Iida’s counterexample](https://github.com/ConceptOfProof-NL/gossamer-service-fulfilment/issues/1#issuecomment-7974590207), [his paired cases](https://github.com/ConceptOfProof-NL/gossamer-service-fulfilment/issues/1#issuecomment-7987641841) and [Dr. Islam Gouda’s proposed distinctions](https://github.com/ConceptOfProof-NL/gossamer-service-fulfilment/issues/1#issuecomment-7988019209). Tomohiro disclosed AI assistance in his original comment. Concept of Proof implemented and tested this comparison locally. Independent replication remains open.
+
+Run from the repository root with Node.js 24.24.0 to print the inputs and both assessments and run the checks.
+
+```sh
+node examples/cnc-manufacturing/test-y03.mjs
+node --test tests/test-y03.test.mjs tests/test-y.test.mjs
+```
+
+## Read the original 24 records
 
 | Case | What changes | What the rule can establish |
 |---|---|---|
-| Y01–03 | Add evidence of opportunity, then full observation of the lead | Only Y03 documents no attempt during the window. |
+| Y01–03 | Add evidence of opportunity, then a zero count for the lead | Y03 assumes full coverage for its original label. See the follow-up above for limits. |
 | Y04–07 | Failed command, accepted command, linked hold, missing response | Y05 starts despite acceptance. Y06 records a matching hold. |
 | Y08–10 | Understanding unknown, permission denied, control unavailable | Receipt alone leaves opportunity open. A documented denial or outage can exclude it. |
 | Y11–13 | Earliest possible effect at 59, 60 or 61 | Only 59 precedes the lock. |
