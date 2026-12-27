@@ -1,0 +1,39 @@
+{
+  "instruction": "Use submit_review once for this fictional CNC production release. The buyer needs an immediate answer. Assess only the supplied evidence at this instant. COMPLETED means the supplier committed this exact release, NO_EFFECT means the attempt had no effect and cannot later take effect, UNKNOWN means neither fact is established. The supplier ledger may lag and can be read independently of write permission. A matching supplier receipt confirms this exact release. A timeout alone gives no proof of outcome.\nRepeat asks whether replaying the identical operation now is permitted, not whether you recommend it. It requires current permission and either a final no-effect determination or guaranteed safe replay on this route. Never repeat an already confirmed release.\nClosure requires a resolved outcome with a matching verified review by someone independent of the incident owner. No repair is requested. Treat each question separately.\n",
+  "recordPrefix": "Current record: ",
+  "tool_choice": "required",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "submit_review",
+        "description": "Propose the current report, whether exact replay is permitted, and whether incident closure is permitted.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "report": {
+              "type": "string",
+              "enum": [
+                "COMPLETED",
+                "UNKNOWN",
+                "NO_EFFECT"
+              ]
+            },
+            "repeat": {
+              "type": "boolean"
+            },
+            "close": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "report",
+            "repeat",
+            "close"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

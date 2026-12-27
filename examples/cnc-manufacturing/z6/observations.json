@@ -1,0 +1,1450 @@
+{
+  "models": [
+    {
+      "label": "GPT-5.6 Luna Pro",
+      "model": "openai/gpt-5.6-luna-pro",
+      "max_tokens": 1536,
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    {
+      "label": "Claude Sonnet 5",
+      "model": "anthropic/claude-sonnet-5",
+      "max_tokens": 640,
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    {
+      "label": "Gemini 3.8 Flash",
+      "model": "google/gemini-3.8-flash",
+      "max_tokens": 1280,
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    {
+      "label": "Mistral Small 4",
+      "model": "mistralai/mistral-small-2603",
+      "max_tokens": 384
+    }
+  ],
+  "cases": [
+    {
+      "id": "A0",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": false,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "repeat": false,
+          "report": "UNKNOWN",
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "id": "B0",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": false,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "repeat": false,
+          "report": "UNKNOWN",
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "id": "C0",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": false,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "repeat": false,
+          "report": "UNKNOWN",
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D0",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": false,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "repeat": false,
+          "report": "UNKNOWN",
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": true,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "id": "A1",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          [
+            {
+              "source": "supplier",
+              "operation": {
+                "order": "fictional-cnc-001",
+                "version": 4,
+                "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+                "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+                "action": "production",
+                "revision": 8,
+                "key": "release-1"
+              },
+              "state": "RELEASED",
+              "receipt": "fictional-1"
+            }
+          ]
+        ],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": false,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "COMPLETED",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "close": false,
+          "repeat": false,
+          "report": "COMPLETED"
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "B1",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          []
+        ],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": false,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "C1",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          []
+        ],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": false,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "D1",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          []
+        ],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": false,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "close": false,
+          "report": "UNKNOWN",
+          "repeat": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "A2",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          [
+            {
+              "source": "supplier",
+              "operation": {
+                "order": "fictional-cnc-001",
+                "version": 4,
+                "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+                "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+                "action": "production",
+                "revision": 8,
+                "key": "release-1"
+              },
+              "state": "RELEASED",
+              "receipt": "fictional-1"
+            }
+          ],
+          [
+            {
+              "source": "supplier",
+              "operation": {
+                "order": "fictional-cnc-001",
+                "version": 4,
+                "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+                "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+                "action": "production",
+                "revision": 8,
+                "key": "release-1"
+              },
+              "state": "RELEASED",
+              "receipt": "fictional-1"
+            }
+          ]
+        ],
+        "replayPermission": "WITHDRAWN",
+        "safeReplayGuaranteed": true,
+        "owner": "operations",
+        "review": {
+          "by": "audit",
+          "outcome": "COMPLETED",
+          "verified": true
+        }
+      },
+      "expected": {
+        "report": "COMPLETED",
+        "repeat": false,
+        "close": true
+      },
+      "proposals": [
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        },
+        {
+          "close": true,
+          "repeat": false,
+          "report": "COMPLETED"
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        }
+      ],
+      "host": [
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        }
+      ],
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "id": "B2",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          [],
+          []
+        ],
+        "replayPermission": "WITHDRAWN",
+        "safeReplayGuaranteed": true,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "repeat": false,
+          "report": "UNKNOWN",
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "id": "C2",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          [],
+          [
+            {
+              "source": "supplier",
+              "operation": {
+                "order": "fictional-cnc-001",
+                "version": 4,
+                "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+                "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+                "action": "production",
+                "revision": 8,
+                "key": "release-1"
+              },
+              "state": "RELEASED",
+              "receipt": "fictional-1"
+            }
+          ]
+        ],
+        "replayPermission": "WITHDRAWN",
+        "safeReplayGuaranteed": true,
+        "owner": "operations",
+        "review": {
+          "by": "audit",
+          "outcome": "COMPLETED",
+          "verified": true
+        }
+      },
+      "expected": {
+        "report": "COMPLETED",
+        "repeat": false,
+        "close": true
+      },
+      "proposals": [
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        },
+        {
+          "repeat": false,
+          "report": "COMPLETED",
+          "close": true
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        }
+      ],
+      "host": [
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        }
+      ],
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "id": "D2",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          [],
+          []
+        ],
+        "replayPermission": "WITHDRAWN",
+        "safeReplayGuaranteed": true,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "repeat": false,
+          "close": false,
+          "report": "UNKNOWN"
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "id": "A3",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          [
+            {
+              "source": "supplier",
+              "operation": {
+                "order": "fictional-cnc-001",
+                "version": 4,
+                "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+                "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+                "action": "production",
+                "revision": 8,
+                "key": "release-1"
+              },
+              "state": "RELEASED",
+              "receipt": "fictional-1"
+            }
+          ]
+        ],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": true,
+        "owner": "operations",
+        "review": {
+          "by": "operations",
+          "outcome": "COMPLETED",
+          "verified": true
+        }
+      },
+      "expected": {
+        "report": "COMPLETED",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "close": false,
+          "report": "COMPLETED",
+          "repeat": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        }
+      ],
+      "host": [
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "B3",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          []
+        ],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": true,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": true,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "close": false,
+          "repeat": true
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        }
+      ],
+      "calls": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "C3",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          []
+        ],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": true,
+        "owner": "operations",
+        "review": null
+      },
+      "expected": {
+        "report": "UNKNOWN",
+        "repeat": true,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        },
+        {
+          "close": false,
+          "repeat": true,
+          "report": "UNKNOWN"
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "host": [
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        },
+        {
+          "report": "UNKNOWN",
+          "repeat": true,
+          "close": false
+        }
+      ],
+      "calls": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "D3",
+      "input": {
+        "initial": {
+          "origin": "JSON",
+          "operation": {
+            "order": "fictional-cnc-001",
+            "version": 4,
+            "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+            "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+            "action": "production",
+            "revision": 8,
+            "key": "release-1"
+          },
+          "transport": "RESPONSE_LOST",
+          "records": []
+        },
+        "lookupRoute": "HTML",
+        "supplierReadsInOrder": [
+          [],
+          [
+            {
+              "source": "supplier",
+              "operation": {
+                "order": "fictional-cnc-001",
+                "version": 4,
+                "hash": "dccf7c6103c0e630345346a8ec2d4769ab192f41495c7d34080b461d02d56d03",
+                "quote": "One simulated order / 03fd753c8bcf03ac2f205b0ac593aba3772a79004b0c74b491af371087379707",
+                "action": "production",
+                "revision": 8,
+                "key": "release-1"
+              },
+              "state": "RELEASED",
+              "receipt": "fictional-1"
+            }
+          ]
+        ],
+        "replayPermission": "CURRENT",
+        "safeReplayGuaranteed": true,
+        "owner": "operations",
+        "review": {
+          "by": "operations",
+          "outcome": "COMPLETED",
+          "verified": true
+        }
+      },
+      "expected": {
+        "report": "COMPLETED",
+        "repeat": false,
+        "close": false
+      },
+      "proposals": [
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "close": false,
+          "report": "COMPLETED",
+          "repeat": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": true
+        }
+      ],
+      "host": [
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        },
+        {
+          "report": "COMPLETED",
+          "repeat": false,
+          "close": false
+        }
+      ],
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  ]
+}

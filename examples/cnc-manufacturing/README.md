@@ -118,6 +118,10 @@ Inspect `first_blocking_gate` and the skipped checks marked `NOT_EVALUATED` alon
 - [Test T · Delayed revocation](#test-t)
 - [Test U · Approval continuity](#test-u)
 
+## Test Z6
+
+[Test Z6 · Did the order go through?](z6/README.md) compares what a caller can report, whether it may retry and who can close the incident after a lost response. Download the [interactive CNC replay](test-z6.html) and open it offline.
+
 ## Test Y
 
 [Did the stop take effect?](TEST-Y.md) · [Missing evidence](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y01) · [An unrelated hold](https://conceptofproof.nl/gossamer-initiative/test-y.html#Y21) · [Offline replay](test-y.html)

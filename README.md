@@ -14,6 +14,8 @@ Each consequential transition has an immutable record identifier, version, prove
 
 ## Try the simulations
 
+[Test Z6 · Did the order go through?](examples/cnc-manufacturing/z6/README.md) compares what a caller can report, whether it may retry and who can close the incident after a lost response. Download the [interactive CNC replay](examples/cnc-manufacturing/test-z6.html) and open it offline.
+
 - [Test R · Who can sign?](https://conceptofproof.nl/gossamer-initiative/test-r.html#r) — Compare two buyer policies after a transfer of authority. [Replay 49 cases](examples/cnc-manufacturing/approval/).
 - [Test R2 · What would you do?](https://conceptofproof.nl/gossamer-initiative/test-r.html#r2) — Compare a decision with four models. [Recount 120 choices and their outcomes](examples/cnc-manufacturing/approval/).
 - [Test S · Independent stops](examples/cnc-manufacturing/README.md#test-s) · Compare the effect of a transfer and a revocation on a pending withdrawal.
